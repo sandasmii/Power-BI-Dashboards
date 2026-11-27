@@ -1,0 +1,1153 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sandasmi's Power BI Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: navy report sidebar + fixed-size Power BI canvases scaled to fit (fit-to-page). One light theme on purpose, matching the reports. */
+:root{
+  --navy:#163A5F; --teal:#1A6B7C; --mint:#2EC4A0; --shell:#E7EBEE; --ink:#1E2A33; --muted:#5E6B74; --paper:#FBFCFC; --line:#D6DEE3;
+  --f-display:"Fraunces",Georgia,serif; --f-body:"Source Sans 3","Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--shell);color:var(--ink);font-family:var(--f-body)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+.side{background:var(--navy);color:#DCE7EE;padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:var(--f-display);font-weight:700;font-size:19px;color:#fff;line-height:1.15}
+.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:11px;color:#9FB6C6;letter-spacing:1.3px;text-transform:uppercase;margin-top:5px}
+.rule{height:3px;border-radius:2px;background:linear-gradient(90deg,#1A6B7C,#2EC4A0 55%,#163A5F);margin:12px 0 14px}
+.grp{margin-bottom:12px}
+.grp h3{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#8FB0C2;margin:0 0 4px;font-weight:700}
+.grp a{display:block;color:#DCE7EE;text-decoration:none;font-size:13px;padding:5px 10px;border-radius:6px;margin-bottom:1px}
+.grp a:hover{background:rgba(255,255,255,.07)}
+.grp a.on{background:#1A6B7C;color:#fff}
+a:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2EC4A0;outline-offset:2px}
+.main{min-width:0;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-bottom:10px}
+.crumb{font-size:14px;color:var(--muted)}
+.crumb b{color:var(--ink);font-weight:700}
+.chip{font-size:11.5px;font-weight:700;color:#7A4A0E;background:#F6E3C6;border:1px solid #E7C894;padding:3px 9px;border-radius:999px}
+.hint{font-size:12px;color:var(--muted)}
+.pn{margin-left:auto;display:flex;gap:6px}
+.pn button,.rst{font:inherit;font-size:12.5px;border:1px solid #C5CFD6;background:#fff;color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer}
+.navsel{display:none;font:inherit;font-size:14px;padding:8px;border-radius:6px;border:1px solid #C5CFD6;width:100%;margin-bottom:10px;background:#fff;color:var(--ink)}
+.stage{position:relative;width:100%;overflow:hidden;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.14);background:#F2F2F2}
+.canvas{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+@media (max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.navsel{display:block}.hint{display:none}}
+
+/* ===== intro ===== */
+.intro{max-width:1080px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px 28px 24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-family:var(--f-display);font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0;color:var(--navy);text-wrap:balance}
+.hero .role{font-size:15px;color:var(--teal);font-weight:700;letter-spacing:.3px;margin-top:8px}
+.hero p{font-size:15.5px;line-height:1.55;color:#33424C;max-width:62ch;margin:12px 0 0}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nums div{border-top:3px solid var(--teal);background:#fff;border-radius:0 0 6px 6px;padding:10px 12px}
+.nums b{display:block;font-family:var(--f-display);font-size:30px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1}
+.nums span{font-size:12.5px;color:var(--muted)}
+.sec{margin-top:24px}
+.sec h2{font-family:var(--f-display);font-size:21px;color:var(--navy);margin:0 0 10px}
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rep{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 14px 12px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.rep:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(26,107,124,.12)}
+.rep h4{margin:0;font-size:15.5px;color:var(--navy)}
+.rep .src{font-size:11.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.8px}
+.rep p{margin:0;font-size:13.5px;line-height:1.45;color:#3C4A54}
+.rep .pg{margin-top:auto;font-size:12px;color:var(--muted)}
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 22px;padding:0;margin:0;list-style:none}
+.tech li{font-size:14px;line-height:1.5;color:#33424C;padding-left:14px;border-left:2px solid var(--mint)}
+.tech b{color:var(--navy)}
+.note{margin-top:22px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+
+/* ===== Power BI visual styles ===== */
+.cv *{box-sizing:border-box}
+.cv{font-family:"Segoe UI","Segoe UI Web",Tahoma,Arial,sans-serif;color:#222}
+.cv .abs{position:absolute}
+.banner{position:absolute;background:#1F6272;border-radius:8px;box-shadow:0 0 0 2px #9ED9CC,0 3px 6px rgba(0,0,0,.28)}
+.banner.hrb{border-radius:12px}
+.ptitle{position:absolute;font-size:29px;font-weight:700;color:#fff;white-space:nowrap;line-height:1}
+.ptitle span{color:#2EC4A0}
+.sl{position:absolute}
+.sl select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;width:100%;height:100%;cursor:pointer;padding:0;min-width:0;text-overflow:ellipsis}
+.sl .bx{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.sl .dd svg{flex:none;pointer-events:none}
+.sl input.in{font:inherit;color:inherit;min-width:0}
+.sl .dts{display:flex;gap:6px}
+.sl .dts .bx{flex:1}
+/* pbi (finance) */
+.sl-pbi{background:#E9EAEA;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.25);padding:6px 6px 0}
+.sl-pbi .lb{font-size:12px;font-weight:700;color:#222;line-height:1.1}
+.sl-pbi .sv{font-size:13px;color:#1F6B7C;margin:16px 0 0 12px}
+.sl-pbi .bx{background:#A3C4C9;border:1px solid #86AEB4;height:24px;margin-top:8px;font-size:12px;color:#333;padding:0 6px}
+.sl-pbi input.bx{display:block}
+/* HR white */
+.sl-white{background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);padding:6px 10px 0}
+.sl-white .lb{font-size:13px;font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-white .bx{border:1px solid #CFCFCF;border-width:0 0 1px 1px;height:24px;margin-top:6px;font-size:12px;padding:0 6px;background:#fff}
+.clr-pill{position:absolute;background:#1F9E8F;color:#fff;border:0;border-radius:999px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.clr-pbi{position:absolute;background:#1D5763;border:0;border-radius:8px;color:#fff;font:inherit;font-size:11px;cursor:pointer}
+/* slate (ops) */
+.sl-slate{background:#7896A6;border-radius:2px;padding:4px 8px 0}
+.sl-slate .lb{font-size:9px;color:#F2F6F8}
+.sl-slate .bx{background:#E3ECF0;border:1px solid #B9CCD5;height:20px;margin-top:3px;font-size:9px;padding:0 4px;color:#333}
+.sl-slate .dts{gap:4px}
+.sl-slate input[type=date]{font-size:8px;padding:0 2px}
+/* quo */
+.sl-quo{background:#D6DFE3;border-radius:16px;padding:12px 16px 0;box-shadow:inset 0 0 0 1px #C3CED3}
+.sl-quo .lb{font-size:18px;color:#3A4A54}
+.sl-quo .bx{background:#E2F2FA;height:32px;margin-top:14px;font-size:18px;padding:0 8px;color:#222}
+.sl-quo .dts{margin-top:4px;gap:8px}
+.sl-quo .dts .bx{height:54px;font-size:22px;background:#E7EEF1;border:1px solid #C9D6DB;margin:0}
+/* help desk */
+.sl-hd{background:#fff;border-radius:6px;padding:10px 16px 0;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sl-hd .lb{font-size:24px;color:#222}
+.sl-hd .bx{border-bottom:1px solid #AAA;height:36px;font-size:19px;padding:0 4px;margin-top:4px}
+.sl-hd .dts{margin-top:4px;gap:8px}.sl-hd .dts .bx{height:54px;font-size:21px;border:1px solid #DDD;margin:0}
+.clr-hd{position:absolute;background:#EAF3F7;color:#1F6B9C;border:1px solid #BFD4DE;border-radius:6px;font:inherit;font-size:16px;cursor:pointer}
+/* codev */
+.sl-cv{background:#fff;border:2px solid #4A90E2;border-radius:4px;padding:4px 8px 0}
+.sl-cv .lb{font-size:12px;font-weight:700}
+.sl-cv .bx{border:1px solid #AAA;height:18px;margin-top:3px;font-size:9px;padding:0 4px}
+/* search boxes */
+.sl-box{background:#fff;border:1px solid #AAA;border-radius:10px;padding:3px 6px}
+.sl-box .lb{font-size:9px;color:#333}
+.srch{display:flex;align-items:center;border:1px solid #BBB;border-radius:3px;height:20px;margin-top:3px;padding:0 4px;font-size:9px;background:#fff}
+.srch input{border:0;outline-offset:1px;width:100%;font-size:9px;background:transparent}
+.srch span{color:#777}
+.sl-bare .srch{margin:0;height:24px;border-color:#999}
+/* finance chrome */
+.kpinote{position:absolute;font-size:15px;font-weight:700;color:#6A6A6A}
+.refr{position:absolute;font-size:10px;color:#666;text-align:right}
+.panel{position:absolute;background:#ECECEC;border:1px solid #E0E0E0;border-radius:6px}
+.kc{position:absolute;background:#F9F9F9;border:1px solid #D6D6D6;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kc .kl{font-size:14px;line-height:1.2}
+.kc .kv{font-size:27px;font-weight:700;margin-top:4px;line-height:1.1;font-variant-numeric:tabular-nums;-webkit-text-stroke:.4px currentColor}
+.vc{position:absolute;background:#fff;border:1px solid #E4E4E4;border-radius:8px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.vc.hr{border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.14);border-color:#EEE}
+.vt{font-weight:700;color:#17375E;line-height:1.25}
+.vc.hr .vt{color:#111}
+.vs{color:#666;margin-top:1px}
+.vs.it{font-style:italic}
+.vb{flex:1;min-height:0;margin-top:6px;position:relative}
+.vb svg{display:block}
+.tw{position:absolute;inset:0;overflow:auto}
+.tb{border-collapse:collapse;table-layout:fixed;color:#1E3A5A}
+.tb th{position:sticky;top:0;background:#17375E;color:#fff;font-weight:700;padding:7px 6px;text-align:left;z-index:1;vertical-align:top;cursor:pointer;user-select:none}
+.tb th:hover{filter:brightness(1.12)}
+.tb td{padding:4px 6px;vertical-align:top;overflow:hidden;text-overflow:ellipsis}
+.tb tr.alt td{background:#E9EDF0}
+.tb tr.clk{cursor:pointer}
+.tb tr.clk:hover td{box-shadow:inset 0 0 0 999px rgba(26,107,124,.07)}
+.tb tr.tot td{background:#17375E;color:#fff;font-weight:700;position:sticky;bottom:0}
+.tb .r{text-align:right}.tb .c{text-align:center}
+.tb td,.tb th{font-variant-numeric:tabular-nums}
+.mx td{color:#fff;background:#17375E;font-weight:700}
+.mx td.leaf{background:#fff;color:#1E3A5A;font-weight:400}
+.mx td.leafv{background:#FBF4E6;color:#1E3A5A;font-weight:400}
+.ic{display:inline-block;width:11px;height:11px;border:1px solid #fff;font-size:10px;line-height:9px;text-align:center;margin-right:6px;font-weight:400}
+.lnk{color:#1E3A5A;text-decoration:underline;word-break:break-all}
+.callout{position:absolute;font-size:13px;font-weight:700;padding:9px 12px;border-radius:6px 6px 0 0}
+.chip2{width:120px;height:24px;border:1px solid #DDD;border-radius:6px;font-size:11px;padding:4px 10px;margin-bottom:4px}
+.tile{position:absolute;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:3px 4px 6px rgba(0,0,0,.25);padding:6px}
+.tile .ti{position:absolute;left:6px;top:4px;font-size:22px;line-height:1}
+.tile .tn{font-size:29px;line-height:1.1;margin-top:10px}
+.tile .tl{font-size:13px;font-weight:700;line-height:1.3;margin-top:2px}
+.stat{position:absolute;background:#F5F6F7;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px}
+.stat .sn{font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .sl2{color:#333;line-height:1.25;margin-top:2px}
+.legc{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-size:11px;color:#333}
+.legc i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 8px}
+.dotc{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #333;margin-right:5px;vertical-align:-1px}
+.hdk{position:absolute;background:#fff;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hdk .hl{font-size:12.5px;letter-spacing:1.5px;color:#555;font-weight:600}
+.hdk .hv{font-size:38px;font-weight:700;margin-top:6px;line-height:1}
+.hdk .hs{font-size:12.5px;margin-top:10px}
+.hdp{position:absolute;background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.cvb{position:absolute;border:1px solid;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:2px 3px 5px rgba(0,0,0,.18);gap:2px}
+</style>
+
+<div class="app">
+  <nav class="side" aria-label="Reports">
+    <div class="brand">Sandasmi Wijesuriya<small>Power BI Portfolio</small></div>
+    <div class="rule"></div>
+    <div id="nav"></div>
+  </nav>
+  <main class="main">
+    <select class="navsel" id="navsel" aria-label="Choose a report page"></select>
+    <div class="top">
+      <div class="crumb" id="crumb"></div>
+      <span class="chip">Sample data · all names and figures are fictional</span>
+      <span class="hint" id="hint">Click a bar, slice or row to cross-filter · click it again to clear</span>
+      <div class="pn"><button id="rst" class="rst" type="button">Reset page</button><button id="prev" type="button">‹ Previous</button><button id="next" type="button">Next ›</button></div>
+    </div>
+    <div class="stage" id="stage"><div class="canvas cv" id="canvas"></div></div>
+    <div class="intro" id="intro" hidden></div>
+  </main>
+</div>
+<script>
+/* ================= core helpers ================= */
+const NAVY='#17375E';
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const money=(v,d=0)=>{const s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return v<0?`($${s})`:`$${s}`};
+const num=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=2)=>isFinite(v)?(v*100).toFixed(d)+'%':'0.00%';
+const kfmt=v=>{const a=Math.abs(v);const s=a>=1000?(Math.round(a/100)/10).toString().replace(/\.0$/,'')+'K':String(Math.round(a));return (v<0?'-$':'$')+s};
+const cnt=v=>String(Math.round(v*100)/100);
+const tw=(t,sz)=>String(t).length*sz*0.58;
+const sum=(rows,f=r=>r.amt)=>rows.reduce((a,r)=>a+(+f(r)||0),0);
+const uniq=(rows,f)=>[...new Set(rows.map(r=>typeof f==='function'?f(r):r[f]))].filter(v=>v!==undefined&&v!==null&&v!=='');
+const by=(rows,f)=>{const m=new Map();rows.forEach(r=>{const k=typeof f==='function'?f(r):r[f];if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m};
+const enc=c=>encodeURIComponent(JSON.stringify(c));
+function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+function pick(R,a){return a[Math.floor(R()*a.length)]}
+function between(R,a,b){return a+R()*(b-a)}
+function irand(R,a,b){return Math.floor(between(R,a,b+1))}
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const usd=d=>{const [y,m,dd]=d.split('-').map(Number);return `${m}/${dd}/${y}`};
+const dmy=d=>{const [y,m,dd]=d.split('-');return `${dd}/${m}/${y}`};
+const mlab=m=>{const [y,mm]=m.split('-');return MONTHS[+mm-1]+' '+y};
+const qOf=m=>{const [y,mm]=m.split('-');return `${y}-Q${Math.ceil(+mm/3)}`};
+const addDays=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
+const TODAY='2026-11-09';
+function nice(maxV,n=4,minV=0){const span=Math.max(maxV-Math.min(minV,0),1e-9);const raw=span/n;const p=Math.pow(10,Math.floor(Math.log10(raw)));const m=raw/p;const s=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;
+  return{min:minV<0?Math.floor(minV*1.1/s)*s:0,max:Math.max(s,Math.ceil(maxV*1.1/s)*s),step:s}}
+const FONT='font-family="Segoe UI, Tahoma, Arial, sans-serif"';
+const svgOpen=(w,h)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" ${FONT}>`;
+function legendSvg(items,x,y,sz=12){let s='',cx=x;items.forEach(it=>{s+=`<circle cx="${cx+4}" cy="${y}" r="4" fill="${it.color}"/><text x="${cx+11}" y="${y+4}" font-size="${sz}" fill="#333">${esc(it.name)}</text>`;cx+=18+tw(it.name,sz)});return s}
+function wrap(text,max){const w=String(text).split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>max&&cur){out.push(cur);cur=x}else cur=(cur+' '+x).trim()});if(cur)out.push(cur);return out}
+function trunc(t,n){t=String(t);return t.length>n?t.slice(0,n-1)+'…':t}
+function smooth(p){if(p.length<2)return p.length?`M${p[0]}`:'';let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1} ${c2} ${p2}`}return d}
+const straight=p=>p.map((q,i)=>(i?'L':'M')+q[0]+','+q[1]).join(' ');
+const lbl=(x,y,t,sz=11,anchor='middle',fill='#333',w=700)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(t)}</text>`;
+
+/* ================= interaction state ================= */
+const S={};let CUR=null;
+const ST=()=>S[CUR.page.id];
+function markAttr(vid,conds){
+  if(!conds)return '';
+  const st=ST();const key=JSON.stringify(conds);
+  let o='';if(st.cx&&st.cx.vid===vid&&st.cx.key!==key)o=' opacity="0.35" style="opacity:.35;cursor:pointer"';else o=' style="cursor:pointer"';
+  return ` data-vid="${vid}" data-c="${enc(conds)}"${o}`;
+}
+/* filtered rows: applies slicers + cross-filter (except the visual's own) */
+function F(opts={}){
+  const page=CUR.page,st=ST();let rows=CUR.rows;const ign=opts.ignore||[];
+  (page.slicers||[]).forEach(s=>{
+    if(s.t==='clear'||s.t==='usd'||s.t==='label'||ign.includes(s.k))return;const v=st.sl[s.k];
+    if(s.t==='date'){if(!v)return;rows=rows.filter(r=>{const d=r[s.f||s.k];return !d||(d>=v[0]&&d<=v[1])});return}
+    if(s.t==='search'){if(!v)return;const q=v.toLowerCase();rows=rows.filter(r=>String(r[s.f||s.k]??'').toLowerCase().includes(q));return}
+    if(v==null||v==='All')return;rows=rows.filter(r=>s.test?s.test(r,v):String(r[s.f||s.k])===String(v));
+  });
+  if(st.cx&&st.cx.vid!==opts.vid&&!ign.includes('cx')){const c=st.cx.conds.filter(([f])=>!ign.includes(f));rows=rows.filter(r=>c.every(([f,v])=>String(r[f])===String(v)))}
+  if(opts.where)rows=rows.filter(opts.where);
+  return rows;
+}
+
+/* ================= charts ================= */
+/* column chart. series:[{name,color,values,colors,fmt,labels,key}] ; o.attr(i,j) -> attrs */
+function colChart(o){
+  const {w,h,cats,series}=o;const legend=o.legend!==undefined?o.legend:series.length>1;
+  const top=(legend?30:8)+(o.padTop??16),right=o.line?46:(o.right??10),bottom=o.bottom??26;
+  const all=series.filter(s=>!s.noScale).flatMap(s=>s.values);
+  let mx=o.stacked?Math.max(0,...cats.map((c,i)=>series.reduce((a,s)=>a+Math.max(0,s.values[i]||0),0))):Math.max(0,...all);
+  const mn=Math.min(0,...all);const sc=o.max!=null?{min:o.min||0,max:o.max,step:o.step}:nice(mx,o.ticks||4,mn);
+  const tf=o.tickFmt||kfmt,lf=o.labelFmt||(v=>money(v));
+  const left=o.left??Math.max(30,8+Math.max(...[sc.min,sc.max].map(v=>tw(tf(v),10))));
+  const pw=w-left-right,ph=h-top-bottom;const y=v=>top+ph-(v-sc.min)/(sc.max-sc.min||1)*ph;
+  let s=svgOpen(w,h);
+  if(legend)s+=legendSvg((o.legendItems||series).map(x=>({name:x.name,color:x.color})),4,12,o.legSize||12);
+  for(let t=sc.min;t<=sc.max+1e-9;t+=sc.step){const yy=y(t);s+=`<line x1="${left}" x2="${w-right}" y1="${yy}" y2="${yy}" stroke="#E6E6E6"${o.dash?' stroke-dasharray="3,3"':''}/><text x="${left-6}" y="${yy+3}" font-size="${o.tickSize||10}" fill="#777" text-anchor="end">${tf(t)}</text>`}
+  const n=Math.max(cats.length,1),band=pw/n;
+  cats.forEach((c,i)=>{
+    const cx=left+band*i+band/2;
+    if(o.stacked){let acc=0;const bw=Math.min(band*0.6,o.barMax||80);
+      series.forEach((se,j)=>{const v=se.values[i];if(!v)return;const y1=y(acc+v),y0=y(acc);s+=`<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1)}" fill="${se.color}" stroke="#fff" stroke-width="1"${o.attr?o.attr(i,j):''}/>`;
+        if(o.stackLabels&&y0-y1>13)s+=`<text x="${cx}" y="${(y0+y1)/2+4}" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" pointer-events="none">${esc(lf(v))}</text>`;acc+=v});
+      if(o.totalLabels&&acc)s+=lbl(cx,y(acc)-5,lf(acc),o.labSize||11);
+    }else{
+      const ns=series.length,gap=o.gap??3;const bw=Math.max(2,Math.min((band*(o.fill||0.72)-(ns-1)*gap)/ns,o.barMax||34));const gw=ns*bw+(ns-1)*gap;
+      series.forEach((se,j)=>{const v=se.values[i];if(v==null||(v===0&&!se.showZero))return;const x=cx-gw/2+j*(bw+gap);const yv=y(Math.max(v,0)),y0=y(Math.min(v,0));let hh=Math.max(y0-yv,se.minBar||0);
+        const col=se.colors?se.colors[i%se.colors.length]:se.color;
+        s+=`<rect x="${x}" y="${y0-hh}" width="${bw}" height="${hh}" fill="${col}"${o.attr?o.attr(i,j):''}/>`;
+        if(o.labels!==false&&se.labels!==false){const t=se.fmt?se.fmt(v):lf(v);
+          if(o.inLabels)s+=`<text x="${x+bw/2}" y="${y0-4}" font-size="${o.labSize||10}" font-weight="700" fill="#fff" text-anchor="middle" pointer-events="none">${esc(t)}</text>`;
+          else s+=lbl(x+bw/2,(se.labelBelow||v<0?y0+13:y0-hh-5),t,o.labSize||11)}
+      });
+    }
+    if(o.rot){s+=`<text transform="translate(${cx+3},${top+ph+9}) rotate(-50)" font-size="${o.catSize||10}" fill="#666" text-anchor="end">${esc(o.catTrunc?trunc(c,o.catTrunc):c)}</text>`}else{
+    const lines=o.wrap?wrap(c,o.wrap).slice(0,o.maxLines||5):[o.catTrunc?trunc(c,o.catTrunc):c];
+    lines.forEach((ln,k)=>{s+=`<text x="${cx}" y="${top+ph+(o.catDy||15)+k*12}" font-size="${o.catSize||10}" fill="#666" text-anchor="middle">${esc(ln)}</text>`})}
+  });
+  if(o.axisTitle)s+=`<text x="${left+pw/2}" y="${h-2}" font-size="11" fill="#333" text-anchor="middle">${esc(o.axisTitle)}</text>`;
+  if(o.line){const L=o.line;const lv=L.values;const ls=L.max!=null?L:nice(Math.max(0,...lv),4,Math.min(0,...lv));const y2=v=>top+ph-(v-ls.min)/(ls.max-ls.min||1)*ph;
+    if(L.axis!==false)for(let t=ls.min;t<=ls.max+1e-9;t+=ls.step){s+=`<text x="${w-right+6}" y="${y2(t)+3}" font-size="10" fill="#777">— ${L.tickFmt?L.tickFmt(t):t}</text>`}
+    const pts=lv.map((v,i)=>[left+band*i+band/2,y2(v)]);
+    s+=`<path d="${L.straight?straight(pts):smooth(pts)}" fill="none" stroke="${L.color}" stroke-width="2"/>`;
+    pts.forEach((p,i)=>{if(L.dots)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${L.color}"/>`;if(L.labels!==false)s+=lbl(p[0],p[1]-8,L.fmt?L.fmt(lv[i]):lv[i],11,'middle','#333',L.lw||400)});
+  }
+  return s+'</svg>';
+}
+/* line / area chart; series:[{name,color,values,area}] */
+function lineChart(o){
+  const {w,h,cats,series}=o;const legend=o.legend!==undefined?o.legend:series.length>1;
+  const top=(legend?30:8)+(o.padTop??12),right=o.right??14,bottom=o.bottom??24;
+  const all=series.flatMap(s=>s.values);const sc=o.max!=null?{min:o.min,max:o.max,step:o.step}:(()=>{const lo=o.zero===false?Math.min(...all):Math.min(0,...all);const hi=Math.max(...all);if(o.zero===false){const n=nice(hi-lo,4);const st=n.step;return{min:Math.floor(lo/st)*st-st,max:Math.ceil(hi/st)*st+st,step:st}}return nice(hi,4,lo)})();
+  const tf=o.tickFmt||kfmt;const left=o.left??Math.max(30,8+Math.max(...[sc.min,sc.max].map(v=>tw(tf(v),10))));
+  const pw=w-left-right,ph=h-top-bottom;const y=v=>top+ph-(v-sc.min)/(sc.max-sc.min||1)*ph;let s=svgOpen(w,h);
+  if(legend)s+=legendSvg(series.map(x=>({name:x.name,color:x.color})),4,12,o.legSize||12);
+  for(let t=sc.min;t<=sc.max+1e-9;t+=sc.step){const yy=y(t);s+=`<line x1="${left}" x2="${w-right}" y1="${yy}" y2="${yy}" stroke="#E6E6E6" stroke-dasharray="${o.dash?'3,3':'0'}"/><text x="${left-6}" y="${yy+3}" font-size="10" fill="#777" text-anchor="end">${tf(t)}</text>`}
+  const n=cats.length;const X=i=>left+(n<=1?pw/2:(o.edge?i/(n-1)*pw:pw/n*(i+0.5)));
+  (o.xTicks||cats.map((c,i)=>[i,c])).forEach(([i,c])=>{s+=`<text x="${X(i)}" y="${top+ph+15}" font-size="10" fill="#666" text-anchor="middle">${esc(c)}</text>`});
+  if(o.axisTitle)s+=`<text x="${left+pw/2}" y="${h-2}" font-size="11" fill="#333" text-anchor="middle">${esc(o.axisTitle)}</text>`;
+  series.forEach(se=>{const pts=se.values.map((v,i)=>[X(i),y(v)]);if(!pts.length)return;const d=o.straight?straight(pts):smooth(pts);
+    if(se.area)s+=`<path d="${d} L${pts[pts.length-1][0]},${y(Math.max(sc.min,0))} L${pts[0][0]},${y(Math.max(sc.min,0))} Z" fill="${se.color}" opacity=".35"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.sw||2.2}"/>`;
+    pts.forEach((p,i)=>{if(se.dots)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${se.dots}" fill="${se.color}"${o.attr?o.attr(i):''}/>`;
+      if(se.labels)s+=lbl(p[0],p[1]+((o.below||[]).includes(i)?16:-8),se.fmt?se.fmt(se.values[i]):money(se.values[i]))});
+    if(o.attr&&!se.dots)pts.forEach((p,i)=>{s+=`<rect x="${p[0]-Math.max(3,pw/n/2)}" y="${top}" width="${Math.max(6,pw/n)}" height="${ph}" fill="transparent"${o.attr(i)}/>`});
+  });
+  return s+'</svg>';
+}
+/* horizontal bars; series:[{name,color,values,colors,inside}] */
+function hbar(o){
+  const {w,cats,series}=o;const legend=o.legend!==undefined?o.legend:series.length>1;
+  const n=Math.max(cats.length,1);const top=(legend?28:4)+(o.padTop||6),bottom=o.axis===false?6:22;
+  const h=o.rowH?top+bottom+n*o.rowH:o.h;
+  const left=o.catW,right=o.right??50,pw=w-left-right,ph=h-top-bottom;
+  const mx=o.stacked?Math.max(0,...cats.map((c,i)=>series.reduce((a,s)=>a+(s.values[i]||0),0))):Math.max(0,...series.flatMap(s=>s.values));
+  const sc=o.max!=null?{min:0,max:o.max,step:o.step}:nice(mx,o.ticks||4);const x=v=>left+(v-sc.min)/(sc.max-sc.min||1)*pw;
+  const lf=o.labelFmt||(v=>money(v));const tf=o.tickFmt||kfmt;let s=svgOpen(w,h);
+  if(legend)s+=legendSvg((o.legendItems||series).map(z=>({name:z.name,color:z.color})),4,12,o.legSize||11);
+  if(o.axis!==false)for(let t=sc.min;t<=sc.max+1e-9;t+=sc.step){const xx=x(t);s+=`<line x1="${xx}" x2="${xx}" y1="${top}" y2="${top+ph}" stroke="#EAEAEA"/><text x="${xx}" y="${h-6}" font-size="10" fill="#777" text-anchor="middle">${tf(t)}</text>`}
+  const band=ph/n;
+  cats.forEach((c,i)=>{const cy=top+band*i+band/2;
+    if(o.funnel){const v=series[0].values[i];const bw=Math.max(2,(v/(sc.max||1))*pw);const col=series[0].colors?series[0].colors[i]:series[0].color;const bh=Math.min(band*0.75,o.barMax||40);
+      s+=`<rect x="${left+(pw-bw)/2}" y="${cy-bh/2}" width="${bw}" height="${bh}" fill="${col}"${o.attr?o.attr(i,0):''}/><text x="${left+pw/2}" y="${cy+4}" font-size="${o.labSize||11}" fill="${o.funnelFg||'#fff'}" text-anchor="middle" pointer-events="none">${esc(lf(v))}</text>`}
+    else if(o.stacked){let acc=0;const bh=Math.min(band*0.55,o.barMax||22);series.forEach((se,j)=>{const v=se.values[i];if(!v)return;s+=`<rect x="${x(acc)}" y="${cy-bh/2}" width="${Math.max(0,x(acc+v)-x(acc))}" height="${bh}" fill="${se.color}"${o.attr?o.attr(i,j):''}/>`;if(se.inside&&x(acc+v)-x(acc)>40)s+=`<text x="${(x(acc)+x(acc+v))/2}" y="${cy+4}" font-size="11" font-weight="700" fill="#222" text-anchor="middle" pointer-events="none">${esc(se.inside(v))}</text>`;acc+=v});
+      if(o.totalLabels&&acc)s+=`<text x="${x(acc)+6}" y="${cy+4}" font-size="${o.labSize||10}" font-weight="700" fill="#333">${esc(lf(acc))}</text>`}
+    else{const ns=series.length,gap=2;const bh=Math.min((band*(o.fill||0.62)-(ns-1)*gap)/ns,o.barMax||26);const gh=ns*bh+(ns-1)*gap;
+      series.forEach((se,j)=>{const v=se.values[i]||0;const yy=cy-gh/2+j*(bh+gap);const xe=x(Math.max(v,0));
+        s+=`<rect x="${x(0)}" y="${yy}" width="${Math.max(xe-x(0),v?1.5:0)}" height="${bh}" fill="${se.colors?se.colors[i%se.colors.length]:se.color}"${o.attr?o.attr(i,j):''}/>`;
+        if(o.labels!==false){if(o.inLabels&&xe-x(0)>22)s+=`<text x="${x(0)+5}" y="${yy+bh/2+4}" font-size="${o.labSize||10}" font-weight="700" fill="#fff" pointer-events="none">${esc(lf(v))}</text>`;
+          else if(o.midLabels)s+=`<text x="${(x(0)+xe)/2}" y="${yy+bh/2+4}" font-size="${o.labSize||11}" fill="#fff" text-anchor="middle" pointer-events="none">${esc(lf(v))}</text>`;
+          else s+=`<text x="${xe+6}" y="${yy+bh/2+4}" font-size="${o.labSize||10}" font-weight="700" fill="#333">${esc(lf(v))}</text>`}})}
+    const lines=o.wrapCat?wrap(c,o.wrapCat):[o.catTrunc?trunc(c,o.catTrunc):c];
+    lines.forEach((ln,k)=>{s+=`<text x="${o.catLeft!=null?o.catLeft:left-8}" y="${cy+4+(k-(lines.length-1)/2)*12}" font-size="${o.catSize||11}" fill="#555" text-anchor="${o.catLeft!=null?'start':'end'}">${esc(ln)}</text>`});
+    if(o.catIcon)s+=o.catIcon(i,cy);
+  });
+  if(o.axisTitle)s+=`<text x="${left+pw/2}" y="${h+12}" font-size="11" fill="#333" text-anchor="middle">${esc(o.axisTitle)}</text>`;
+  return s+'</svg>';
+}
+/* pie / donut */
+function pie(o){
+  const {w,h,slices}=o;const legH=o.legend===false?0:24;const side=o.legendSide;
+  const cx=side?w*0.35:w/2,cy=(h-(side?0:legH))/2+2,r=o.r||Math.min((side?w*0.6:w)*0.32,(h-legH)/2-34);
+  const tot=slices.reduce((a,b)=>a+Math.max(0,b.v),0)||1;let a=-Math.PI/2,s=svgOpen(w,h);
+  slices.forEach((sl,i)=>{if(sl.v<=0)return;let da=sl.v/tot*Math.PI*2;if(da>=Math.PI*2-1e-6)da=Math.PI*2-1e-4;const a2=a+da;const large=da>Math.PI?1:0;
+    const p1=[cx+r*Math.cos(a),cy+r*Math.sin(a)],p2=[cx+r*Math.cos(a2),cy+r*Math.sin(a2)];
+    let d=`M${cx},${cy} L${p1} A${r},${r} 0 ${large} 1 ${p2} Z`;
+    if(o.donut){const ri=r*o.donut;const q1=[cx+ri*Math.cos(a2),cy+ri*Math.sin(a2)],q2=[cx+ri*Math.cos(a),cy+ri*Math.sin(a)];d=`M${p1} A${r},${r} 0 ${large} 1 ${p2} L${q1} A${ri},${ri} 0 ${large} 0 ${q2} Z`}
+    s+=`<path d="${d}" fill="${sl.color}" stroke="#fff" stroke-width="1"${o.attr?o.attr(i):''}/>`;
+    if(o.labels!==false&&sl.v/tot>0.004){const m=a+da/2,e=[cx+(r+3)*Math.cos(m),cy+(r+3)*Math.sin(m)],k=[cx+(r+16)*Math.cos(m),cy+(r+16)*Math.sin(m)];const right=Math.cos(m)>=0;const end=[k[0]+(right?10:-10),k[1]];
+      s+=`<polyline points="${e} ${k} ${end}" fill="none" stroke="#999"/>`;
+      const t=o.labelFmt?o.labelFmt(sl.v,sl.v/tot):`${money(sl.v)} (${Math.round(sl.v/tot*100)}%)`;
+      s+=`<text x="${end[0]+(right?4:-4)}" y="${end[1]+4}" font-size="${o.labSize||12}" font-weight="700" fill="#222" text-anchor="${right?'start':'end'}" pointer-events="none">${esc(t)}</text>`}
+    a=a2});
+  if(o.legend!==false){const items=slices.map(z=>({name:z.name,color:z.color}));
+    if(side){items.forEach((it,i)=>{s+=`<circle cx="${w*0.68}" cy="${cy-items.length*10+i*20}" r="4" fill="${it.color}"/><text x="${w*0.68+9}" y="${cy-items.length*10+i*20+4}" font-size="12" fill="#333">${esc(it.name)}</text>`})}
+    else{const lw=items.reduce((acc,it)=>acc+18+tw(it.name,o.legSize||11),0);s+=legendSvg(items,Math.max(4,(w-lw)/2),h-8,o.legSize||11)}}
+  return s+'</svg>';
+}
+
+/* ================= visual builders bound to data ================= */
+/* grouped column chart from rows: by (cat field), sField (series field) */
+function catsOf(rows,f,order){const u=uniq(rows,f);if(order)return order.filter(c=>u.includes(c));return u.sort()}
+function VCol(o){
+  const rows=o.rows||F({vid:o.vid});const val=o.val||(r=>r.amt);
+  let cats=o.cats||catsOf(rows,o.by);
+  const series=o.series.map(se=>({...se,values:cats.map(c=>{const rs=rows.filter(r=>String(r[o.by])===String(c));return se.calc?se.calc(rs):sum(rs.filter(r=>(se.key===undefined||r[o.sField]===se.key)&&(!se.where||se.where(r))),se.val||val)})}));
+  if(o.sortDesc){const idx=cats.map((c,i)=>i).sort((a,b)=>series[0].values[b]-series[0].values[a]).slice(0,o.top||999);cats=idx.map(i=>cats[i]);series.forEach(s=>s.values=idx.map(i=>s.values[i]))}
+  const disp=o.catLabel?cats.map(o.catLabel):cats;
+  const attr=o.noClick?null:(i,j)=>{const c=[[o.by,cats[i]]];const se=series[j];if(se&&se.key!==undefined&&o.sField&&!o.catOnly)c.push([o.sField,se.key]);if(o.stackField)c.splice(0,1,[o.by,cats[i]]);return markAttr(o.vid,c)};
+  return colChart({...o,cats:disp,series,attr});
+}
+function VBar(o){
+  const rows=o.rows||F({vid:o.vid});const val=o.val||(r=>r.amt);
+  let cats=o.cats||catsOf(rows,o.by);
+  const series=o.series.map(se=>({...se,values:cats.map(c=>{const rs=rows.filter(r=>String(r[o.by])===String(c));return se.calc?se.calc(rs):sum(rs.filter(r=>(se.key===undefined||r[o.sField]===se.key)&&(!se.where||se.where(r))),se.val||val)})}));
+  if(o.sortDesc){const idx=cats.map((c,i)=>i).sort((a,b)=>(o.stacked?series.reduce((x,s)=>x+s.values[b],0)-series.reduce((x,s)=>x+s.values[a],0):series[0].values[b]-series[0].values[a])).slice(0,o.top||999);cats=idx.map(i=>cats[i]);series.forEach(s=>s.values=idx.map(i=>s.values[i]))}
+  if(o.dropZero){const idx=cats.map((c,i)=>i).filter(i=>series.some(s=>s.values[i]));cats=idx.map(i=>cats[i]);series.forEach(s=>s.values=idx.map(i=>s.values[i]))}
+  const disp=o.catLabel?cats.map(o.catLabel):cats;
+  const attr=o.noClick?null:(i,j)=>{const c=[[o.by,cats[i]]];const se=series[j];if(se&&se.key!==undefined&&o.sField)c.push([o.sField,se.key]);return markAttr(o.vid,c)};
+  return hbar({...o,cats:disp,series,attr});
+}
+function VPie(o){
+  const rows=o.rows||F({vid:o.vid});const val=o.val||(r=>r.amt);
+  let keys=o.keys||catsOf(rows,o.by);
+  const slices=keys.map((k,i)=>({name:o.names?o.names[i]:(o.nameFn?o.nameFn(k):k),color:o.colors[i%o.colors.length],v:o.calc?o.calc(rows.filter(r=>String(r[o.by])===String(k)),k):sum(rows.filter(r=>String(r[o.by])===String(k)),val)}));
+  return pie({...o,slices,attr:o.noClick?null:i=>markAttr(o.vid,[[o.by,keys[i]]])});
+}
+/* table. cols:[{t,v:r=>html,s:r=>sortVal,a,w,bg:r=>color,st}] ; rows ; cf: r=>conds */
+function VTable(o){
+  const st=ST();let rows=(o.rows||F({vid:o.vid})).slice();const sort=st.sort[o.vid]||o.defSort;
+  if(sort&&o.cols[sort.i]){const c=o.cols[sort.i];const f=c.s||c.v;rows.sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*(sort.d||1)})}
+  if(o.limit)rows=rows.slice(0,o.limit);
+  let s=`<div class="tw"${o.scrollX===false?' style="overflow-x:hidden"':''}><table class="tb ${o.cls||''}" style="width:${o.width||'100%'};font-size:${o.fs||12}px">`;
+  s+='<colgroup>'+o.cols.map(c=>`<col style="width:${c.w}">`).join('')+'</colgroup><thead><tr>';
+  s+=o.cols.map((c,i)=>{const arrow=sort&&sort.i===i?(sort.d>0?' ▲':' ▼'):'';return `<th class="${c.a||''}" data-sort="${o.vid}|${i}" style="${o.hdr?'background:'+o.hdr+';':''}${o.hfg?'color:'+o.hfg+';':''}${c.ha?'text-align:'+c.ha:''};${o.hfs?'font-size:'+o.hfs+'px;':''}">${c.t}${arrow}</th>`}).join('')+'</tr></thead><tbody>';
+  const sel=st.cx&&st.cx.vid===o.vid?st.cx.key:null;
+  rows.forEach((r,i)=>{const conds=o.cf?o.cf(r):null;const key=conds?JSON.stringify(conds):null;const dim=sel&&key!==sel;
+    s+=`<tr class="${i%2?'alt':''}${conds?' clk':''}"${conds?` data-vid="${o.vid}" data-c="${enc(conds)}"`:''}${dim?' style="opacity:.45"':''}>`+o.cols.map(c=>{const bg=c.bg?c.bg(r):null;return `<td class="${c.a||''}" style="${bg?'background:'+bg+';':''}${c.fg?'color:'+c.fg(r)+';':''}${o.rowPad?'padding-block:'+o.rowPad+'px;':''}${c.st||''}">${c.v(r)??''}</td>`}).join('')+'</tr>'});
+  if(!rows.length&&o.empty!==false)s+=`<tr><td colspan="${o.cols.length}" style="color:#888;padding:10px 6px">${o.empty||''}</td></tr>`;
+  if(o.total)s+=`<tr class="tot">`+o.total.map((v,j)=>`<td class="${o.cols[j].a||''}" style="${o.tot?'background:'+o.tot+';color:'+(o.totFg||'#fff')+';':''}">${v}</td>`).join('')+'</tr>';
+  return s+'</tbody></table></div>';
+}
+
+/* ================= furniture ================= */
+function card(x,y,w,h,title,inner,o={}){
+  const tH=title?(o.tfs||13)*1.3:0,sH=o.sub?(o.sfs||12)*1.35:0;const pad=o.pad??12;
+  const iw=w-pad*2,ih=h-pad*2-tH-sH-6;
+  const body=typeof inner==='function'?inner(iw,ih):inner;
+  return `<div class="vc ${o.cls||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:${pad-2}px ${pad}px ${pad}px;${o.st||''}">${title?`<div class="vt" style="font-size:${o.tfs||13}px;${o.tc?'text-align:center;':''}${o.tcol?'color:'+o.tcol:''}">${title}</div>`:''}${o.sub?`<div class="vs ${o.subIt?'it':''}" style="font-size:${o.sfs||12}px">${o.sub}</div>`:''}<div class="vb">${body}</div></div>`;
+}
+/* finance KPI cards */
+function kpis(o){
+  let s='';if(o.panel)s+=`<div class="panel" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px"></div>`;
+  const pad=o.panel?6:0,gap=o.gap??6,n=o.cards.length;const cw=(o.w-pad*2-gap*(n-1))/n,ch=o.h-pad*2;
+  o.cards.forEach((c,i)=>{const x=o.x+pad+i*(cw+gap);
+    s+=`<div class="kc" style="left:${x}px;top:${o.y+pad}px;width:${cw}px;height:${ch}px;border-left:3px solid ${c.b||c.lc||NAVY}"><div class="kl" style="color:${c.lc||'#222'};${o.lfs?'font-size:'+o.lfs+'px':''}">${c.l}</div><div class="kv" style="color:${c.vc||c.lc||NAVY};font-size:${c.fs||o.vfs||27}px">${c.v}</div></div>`});
+  return s;
+}
+/* coloured square tiles (HR) */
+function tiles(list){return list.map(t=>`<div class="tile" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${t.bg}"><span class="ti">${t.icon||''}</span><div class="tn" style="${t.nfs?'font-size:'+t.nfs+'px':''}">${t.v}</div><div class="tl">${t.l}</div></div>`).join('')}
+/* white rounded stat cards with coloured left edge (ops pages) */
+function stats(list,o={}){return list.map(t=>`<div class="stat" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;border-left:3px solid ${t.b||'transparent'}"><div class="sn" style="color:${t.c||NAVY};font-size:${t.fs||o.fs||26}px">${t.v}</div><div class="sl2" style="font-size:${o.lfs||11}px">${t.l}</div></div>`).join('')}
+
+/* slicers */
+function slicerHtml(s){
+  const st=ST();const v=st.sl[s.k];const pos=`left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h||60}px`;const cls='sl sl-'+(s.st||'pbi');
+  if(s.t==='clear')return `<button type="button" class="clr clr-${s.st||'pbi'}" data-act="clear" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h||46}px">${s.label||'↶ Clear filters'}</button>`;
+  if(s.t==='label')return `<div class="${cls}" style="${pos}"><div class="lb">${s.label}</div><div class="sv">${s.value()}</div></div>`;
+  if(s.t==='usd')return `<div class="${cls}" style="${pos}"><div class="lb">${s.label}</div><input class="bx in" id="sl-${CUR.page.id}-${s.k}" data-sl="${s.k}" type="number" min="1" step="1" value="${esc(v)}" style="width:${s.bw||56}px;margin-left:6px" aria-label="${s.label}"></div>`;
+  if(s.t==='date'){const d=v||['',''];return `<div class="${cls}" style="${pos}">${s.label?`<div class="lb">${s.label}</div>`:''}<div class="dts"><input class="bx in" type="date" id="sl-${CUR.page.id}-${s.k}-0" data-sl="${s.k}" data-i="0" value="${d[0]}" aria-label="Start date"><input class="bx in" type="date" id="sl-${CUR.page.id}-${s.k}-1" data-sl="${s.k}" data-i="1" value="${d[1]}" aria-label="End date"></div></div>`}
+  if(s.t==='search')return `<div class="${cls}" style="${pos}">${s.label?`<div class="lb">${s.label}</div>`:''}<div class="srch"><input class="in" id="sl-${CUR.page.id}-${s.k}" data-sl="${s.k}" type="search" placeholder="Search" value="${esc(v||'')}" aria-label="Search ${s.label||''}"><span>⌕</span></div></div>`;
+  const opts=['All',...(typeof s.opts==='function'?s.opts():s.opts||catsOf(CUR.rows,s.f||s.k))];
+  return `<div class="${cls}" style="${pos}"><div class="lb">${s.label}</div><div class="bx dd"><select id="sl-${CUR.page.id}-${s.k}" data-sl="${s.k}" aria-label="${s.label}">${opts.map(o=>{const [val,txt]=Array.isArray(o)?o:[o,o];return `<option value="${esc(val)}"${String(val)===String(v??'All')?' selected':''}>${esc(txt)}</option>`}).join('')}</select><svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1 L7 7 L13 1" fill="none" stroke="#333" stroke-width="1.4"/></svg></div></div>`;
+}
+function slicers(){return (CUR.page.slicers||[]).map(slicerHtml).join('')}
+
+/* ================= branding / headers ================= */
+const MARK=(cx,cy,r,fill='#C9D4D8',ink='#1F6272')=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/><path d="M${cx},${cy-r*0.78} L${cx+r*0.2},${cy-r*0.2} L${cx+r*0.78},${cy} L${cx+r*0.2},${cy+r*0.2} L${cx},${cy+r*0.78} L${cx-r*0.2},${cy+r*0.2} L${cx-r*0.78},${cy} L${cx-r*0.2},${cy-r*0.2} Z" fill="${ink}"/><circle cx="${cx}" cy="${cy}" r="${r*0.14}" fill="${fill}"/>`;
+function logo(sub,x=26,y=12){
+  if(!sub)return `<svg class="abs" style="left:${x}px;top:${y}px" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">${MARK(27,27,22)}</svg>`;
+  return `<svg class="abs" style="left:${x}px;top:${y}px" width="80" height="66" viewBox="0 0 80 66" aria-hidden="true">${MARK(40,15,13)}<text x="40" y="44" font-size="13.5" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" letter-spacing=".3">NORTHWIND</text><text x="40" y="57" font-size="8.5" fill="#fff" text-anchor="middle" letter-spacing="2" font-family="Arial, sans-serif">${sub}</text></svg>`;
+}
+function finHeader(p){
+  let s=`<div class="banner" style="left:8px;top:10px;width:1440px;height:72px"></div>`;
+  s+=logo(p.logo);
+  s+=`<div class="ptitle" style="left:${p.tx}px;top:31px"><span>${p.t1}</span> ${p.t2}</div>`;
+  s+=slicers();
+  if(p.note)s+=`<div class="kpinote" style="left:${p.noteX||24}px;top:86px">${p.note}</div>`;
+  s+=`<div class="refr" style="right:12px;top:84px">Last refreshed: ${p.ref||'05 Nov 2026 19:26 IST'}</div>`;
+  return s;
+}
+/* finance slicer factories */
+const PER_OPTS=()=>{const ms=uniq(CUR.rows,'m').sort();const qs=uniq(CUR.rows,'q').sort();return [...qs.map(q=>[q,q+' (YearQuarter)']),...ms.map(m=>[m,mlab(m)])]};
+const perTest=(r,v)=>v.includes('Q')?r.q===v:r.m===v;
+function perSelected(){const v=ST().sl.per;if(!v||v==='All'){const ms=uniq(CUR.rows,'m').sort();return mlab(ms[ms.length-1])}if(v.includes('Q')){const ms=uniq(CUR.rows.filter(r=>r.q===v),'m').sort();return ms.length?mlab(ms[ms.length-1]):v}return mlab(v)}
+function finSlicers(lay){ /* lay: {sel:[x,w], usd:[x,w,bw], per:[x,w], date:[x,w], top} */
+  const t=lay.top||16,out=[];
+  if(lay.sel)out.push({k:'_sel',t:'label',label:'Period Selected',value:perSelected,x:lay.sel[0],w:lay.sel[1],y:t});
+  if(lay.usd)out.push({k:'usd',t:'usd',label:'USD Rate Today',x:lay.usd[0],w:lay.usd[1],bw:lay.usd[2],y:t});
+  out.push({k:'per',t:'drop',label:'Period',opts:PER_OPTS,test:perTest,x:lay.per[0],w:lay.per[1],y:t});
+  out.push({k:'d',t:'date',label:'Date',x:lay.date[0],w:lay.date[1],y:t});
+  return out;
+}
+const FIN_DEF=(per='2026-Q3')=>({per,d:['2026-01-01','2026-12-31'],usd:318});
+/* KPI rows: fixed month, ignore period/date slicers and time cross-filters */
+const KM=(m,where)=>F({ignore:['per','d','m','q','ml'],where:r=>r.m===m&&(!where||where(r))});
+const T=t=>r=>r.type===t;
+const MONTHS_FIN=['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10'];
+function finRow(R,m,o){const day=o.day||irand(R,1,28);const d=iso(2026,+m.slice(5),day);return {d,m,q:qOf(m),ml:mlab(m),amt:0,...o}}
+const lastDay=m=>{const [y,mm]=m.split('-').map(Number);return new Date(Date.UTC(y,mm,0)).getUTCDate()};
+const weekdays=m=>{const [y,mm]=m.split('-').map(Number);let n=0;for(let d=1;d<=lastDay(m);d++){const w=new Date(Date.UTC(y,mm-1,d)).getUTCDay();if(w&&w<6)n++}return n};
+
+/* ================= HEALTH data ================= */
+function genHealth(){const R=rng(101),rows=[];const P=(m,o)=>rows.push(finRow(R,m,{co:'Northwind Group LLC',product:'Unallocated Health',...o}));
+  MONTHS_FIN.forEach((m,i)=>{
+    if(i>=5)P(m,{type:'CoS',pl:'Direct Cost',acctId:'1150040017',acct:'Cost of Goods Sold:Direct Labour:Direct Cost',amt:between(R,5400,8100)});
+    P(m,{type:'Other',pl:'Payroll Cost',pay:1,acctId:'1150040018',acct:'Sales & Marketing Expenses:Payroll Cost- Sales:Salaries-Contract Staff Sales & Business Development',amt:between(R,10800,11700)});
+    P(m,{type:'Other',pl:'Payroll Cost',pay:1,acctId:'1150040144',acct:'Sales & Marketing Expenses:Payroll Cost- Sales:Salaries-Contract Staff Marketing',amt:between(R,260,420)});
+    [['Mobile Bills','1150040061',2,7],['IT Maintenance — SW','1150040072',90,170],['IT Maintenance — HW','1150040073',8,32],['Depreciation','1150040090',245,245],['Office','1150040065',90,210]].forEach(([pl,id,a,b])=>P(m,{type:'Other',pl,acctId:id,acct:'Administration Expenses:'+pl,amt:between(R,a,b)}));
+    P(m,{type:'Subscription',pl:'Software Subscriptions',acctId:'1150040081',acct:'Administration Expenses:Software Subscriptions',amt:i<5?between(R,15,120):between(R,300,1700)});
+    [['1150040091','9-901 Work in Progress:Direct Material',60,700],['1150040176','9-964 Work in Progress:Direct Overheads:Direct Overheads- Project Travel',900,3400],['1150040177','Work in Progress:Direct Overheads:Direct Overheads- Project Travel',100,2900],['1150040190','Work in Progress:Others',200,1300]].forEach(([id,ac,a,b],k)=>P(m,{type:'WIP',pl:'WIP',acctId:id,acct:ac,product:(k===0&&i%3===0)?'Helixa':'Unallocated Health',amt:between(R,a,b)}));
+  });return rows}
+const HKM='2026-10';
+function healthKpis(){const k=KM(HKM);const cos=sum(k.filter(T('CoS'))),pl=sum(k.filter(r=>r.type!=='WIP')),wip=sum(k.filter(T('WIP')));return{cos,pl,wip,rev:0,gp:-cos,np:-pl}}
+const HSL=lay=>finSlicers(lay);
+const HC={red:'#9E3125',slate:'#44607F',amber:'#A9621D',sub:'#46898F'};
+function healthPages(){
+ const data=genHealth();const base={grp:'Health',data:()=>data,W:1456,H:823,defaults:FIN_DEF()};
+ return [
+ {...base,id:'health-exec',name:'Executive Summary',slicers:HSL({sel:[740,194],per:[972,216],date:[1214,220]}),render(){
+  const k=healthKpis();let s=finHeader({logo:'HEALTH',tx:112,t1:'Health -',t2:'Executive Summary',note:'KPIs show Oct 2026',ref:'05 Nov 2026 19:25 IST'});
+  s+=kpis({x:12,y:104,w:1432,h:114,panel:true,cards:[{l:'Health Revenue',v:'0',lc:'#1E8A7A',vc:'#1A7466'},{l:'Health Cost of Sales',v:money(k.cos,2),lc:HC.red},{l:'Health P&amp;L Cost',v:money(k.pl,2),lc:'#1A5F5F',vc:'#1A4F50'},{l:'Health WIP Cost',v:money(k.wip,2),lc:HC.amber},{l:'Health Gross Profit',v:money(k.gp,2)},{l:'Health Net Profit',v:money(k.np,2)}]});
+  s+=card(2,240,706,290,'Spend by Quarter',(w,h)=>VCol({vid:'hq',w,h,by:'q',sField:'type',barMax:28,series:[{name:'Cost of Sales',key:'CoS',color:HC.red},{name:'Other',key:'Other',color:HC.slate},{name:'WIP',key:'WIP',color:HC.amber}]}));
+  const r=F({vid:'hpl'});const L=pl=>sum(r.filter(x=>x.pl===pl));const lines=['Direct Cost','Mobile Bills','IT Maintenance — SW','IT Maintenance — HW','Depreciation','Payroll Cost','Software Subscriptions','Office'];
+  const tr=[{n:'Direct Cost',v:L('Direct Cost'),pl:'Direct Cost'},{n:'Gross Loss',v:-L('Direct Cost')},...lines.slice(1).map(n=>({n,v:L(n),pl:n})),{n:'Net Loss',v:-sum(r.filter(x=>x.type!=='WIP'))}];
+  s+=card(2,550,706,252,'P&amp;L statement table',VTable({vid:'hpl',rows:tr,fs:12.5,cf:x=>x.pl?[['pl',x.pl]]:null,cols:[{t:'Line',w:'64%',ha:'center',v:x=>x.n,s:x=>x.n},{t:'PL Value',w:'36%',a:'r',ha:'center',v:x=>money(x.v,2),s:x=>x.v}]}));
+  s+=card(730,240,708,562,'Cost by month',(w,h)=>VCol({vid:'hm',w,h,by:'m',sField:'type',barMax:22,gap:2,series:[{name:'Cost of sales',key:'CoS',color:HC.red},{name:'Other',key:'Other',color:HC.slate},{name:'Subscription',key:'Subscription',color:HC.sub}]}));
+  return s}},
+ {...base,id:'health-investment',name:'Investment',slicers:HSL({sel:[668,194],per:[902,230],date:[1178,218]}),render(){
+  const k=KM(HKM);const cost=sum(k.filter(r=>r.type!=='WIP')),wip=sum(k.filter(T('WIP')));const un=sum(k.filter(r=>r.type!=='WIP'&&r.product.startsWith('Unallocated')));
+  let s=finHeader({logo:'HEALTH',tx:128,t1:'Health -',t2:'Investment',note:'KPIs show Oct 2026',ref:'05 Nov 2026 19:25 IST'});
+  s+=kpis({x:24,y:116,w:1414,h:124,panel:true,cards:[{l:'Health Unallocated Cost %',v:pct(cost?un/cost:0)},{l:'Health Investment',v:money(cost+wip,2)},{l:'Health Products with Cost',v:uniq(k.filter(r=>r.type!=='WIP'&&!r.product.startsWith('Unallocated')),'product').length},{l:'Health Products with WIP',v:uniq(k.filter(r=>r.type==='WIP'&&!r.product.startsWith('Unallocated')),'product').length}]});
+  const r=F({vid:'hip'});const prods=[...by(r,'product')].map(([p,rs])=>({p,pl:sum(rs.filter(x=>x.type!=='WIP')),w:sum(rs.filter(T('WIP'))),pay:sum(rs.filter(x=>x.pay))})).map(x=>({...x,inv:x.pl+x.w}));
+  const tot=['Total',money(sum(prods,x=>x.pl),2),money(sum(prods,x=>x.w),2),money(sum(prods,x=>x.inv),2),money(sum(prods,x=>x.pay),2)];
+  s+=card(24,282,848,242,'Health Cost and Investment by Product',VTable({vid:'hip',rows:prods,fs:12.5,cf:x=>[['product',x.p]],defSort:{i:3,d:-1},cols:[{t:'Product',w:'22%',ha:'center',v:x=>x.p},{t:'P&amp;L Cost',w:'20%',a:'r',ha:'center',v:x=>money(x.pl,2),s:x=>x.pl},{t:'WIP Cost',w:'18%',a:'r',ha:'center',v:x=>money(x.w,2),s:x=>x.w},{t:'Investment',w:'20%',a:'r',ha:'center',v:x=>money(x.inv,2),s:x=>x.inv},{t:'Health Payroll',w:'20%',a:'r',ha:'center',v:x=>money(x.pay,2),s:x=>x.pay}],total:tot}),{tfs:13.5});
+  s+=card(898,258,540,290,'WIP by Account',(w,h)=>VCol({vid:'hwa',w,h,rows:F({vid:'hwa',where:T('WIP')}),by:'acct',sortDesc:true,wrap:18,bottom:70,fill:0.55,barMax:80,legend:false,series:[{name:'WIP',color:HC.sub}]}),{tfs:13.5});
+  const wr=[...by(F({vid:'hwt',where:T('WIP')}),r=>r.acctId+'|'+r.acct+'|'+r.product)].map(([k2,rs])=>{const [id,ac,p]=k2.split('|');return{id,ac,p,v:sum(rs)}});
+  s+=card(18,568,1420,218,'WIP by Account',VTable({vid:'hwt',rows:wr,fs:12.5,defSort:{i:0,d:1},cf:x=>[['acct',x.ac],['product',x.p]],cols:[{t:'Account Id',w:'14%',ha:'center',v:x=>x.id},{t:'Account',w:'52%',ha:'center',v:x=>x.ac},{t:'Product',w:'20%',ha:'center',v:x=>x.p},{t:'Amount USD',w:'14%',a:'r',ha:'center',v:x=>money(x.v),s:x=>x.v}]}),{tfs:13.5});
+  return s}},
+ {...base,id:'health-payroll',name:'Payroll, Cost of Sales & WIP',slicers:HSL({sel:[728,194],per:[958,218],date:[1212,220],top:18}),render(){
+  const k=KM(HKM);const pl=sum(k.filter(r=>r.type!=='WIP')),pay=sum(k.filter(r=>r.pay));
+  let s=finHeader({logo:'HEALTH',tx:134,t1:'Health -',t2:'Payroll, Cost of Sales &amp; WIP',note:'KPIs show Oct 2026',noteX:12,ref:'05 Nov 2026 19:25 IST'});
+  s+=kpis({x:18,y:114,w:1420,h:144,gap:8,cards:[{l:'Health P&amp;L Cost',v:money(pl,2),lc:'#1A5F5F',vc:'#1A4F50'},{l:'Health Payroll',v:money(pay,2),lc:'#A93226'},{l:'Payroll Share %',v:pct(pl?pay/pl:0),lc:'#D9534F'},{l:'Health Cost per Head',v:money(pl/10,2)},{l:'Health Headcount',v:'10',lc:'#1E8A7A',vc:'#1A7466'}]});
+  s+=card(18,276,564,510,'Expenses by Category',(w,h)=>VPie({vid:'hpie',w,h,rows:F({vid:'hpie',where:r=>r.type!=='WIP'}),by:'type',keys:['CoS','Other','Subscription'],names:['Cost of Sales','Health Other Cost (Period)','Health Subscription (Period)'],colors:[HC.red,NAVY,'#5A9E2F']}),{tfs:13.5});
+  const wr=[...by(F({vid:'hpw',where:T('WIP')}),'acct')].map(([a,rs])=>({a,v:sum(rs)}));
+  s+=card(600,276,838,236,'WIP by Account',VTable({vid:'hpw',rows:wr,cf:x=>[['acct',x.a]],cols:[{t:'Account',w:'60%',v:x=>x.a},{t:'WIP Cost',w:'40%',a:'r',v:x=>money(x.v,2),s:x=>x.v}],total:['Total',money(sum(wr,x=>x.v),2)]}),{tfs:12});
+  const pr=[...by(F({vid:'hpp',where:r=>r.pay}),'acctId')].map(([id,rs])=>({id,a:rs[0].acct,v:sum(rs)}));
+  s+=card(600,548,838,238,'Payroll by Account',VTable({vid:'hpp',rows:pr,cf:x=>[['acctId',x.id]],cols:[{t:'Account Id',w:'19%',v:x=>x.id},{t:'Account',w:'48%',v:x=>x.a},{t:'Health Payroll',w:'33%',a:'r',v:x=>money(x.v),s:x=>x.v}],total:['Total','',money(sum(pr,x=>x.v))]}),{tfs:12});
+  return s}}];
+}
+
+/* ================= TALENT data ================= */
+const LUM='Lumora Systems Ltd',BPA='Brightpath Agency';
+function genTalent(){const R=rng(202),rows=[];
+  const lum=['Nadeesha','Kavin','Ishara','Ruwan','Dilini','Tharindu','Sachini','Heshan','Malsha','Chamod','Nimesha','Yasith','Oshini'],bpa=['Ravindu','Tharushi','Lahiru','Sanduni'];
+  const staff=[...lum.map((n,i)=>({n,c:LUM,rate:between(R,11.5,17),from:i<12?0:6})),...bpa.map((n,i)=>({n,c:BPA,rate:between(R,7.5,9.5),from:i<3?0:2}))];
+  MONTHS_FIN.forEach((m,mi)=>{const ld=lastDay(m);const doc={[LUM]:'LUM'+String(10+mi).padStart(3,'0'),[BPA]:'BPA'+String(1+mi).padStart(3,'0')};
+    staff.filter(s=>mi>=s.from).forEach(s=>{const hrs=irand(R,128,172);const rev=Math.round(hrs*s.rate*2)/2;
+      const status=m<='2026-07'?'Paid':(s.c===LUM?'Overdue':'Paid');
+      rows.push(finRow(R,m,{day:ld,type:'Revenue',client:s.c,doc:doc[s.c],staff:s.n,item:'Revenue-Talent-'+s.n,hrs,status,co:'Northwind Group LLC',amt:rev}));
+      const sal=Math.round(rev*between(R,0.62,0.71)*100)/100;
+      rows.push(finRow(R,m,{day:Math.min(30,ld),type:'CoS',client:s.c,staff:s.n,co:'Northwind Solutions LK',src:'Bill',cat:'2-201 Cost of Goods Sold:Direct Labour:Direct Cost-Payroll',desc:`NW LK-${s.c===LUM?'Lumora':'Brightpath'}-${s.n}-${MONTHS[mi]}-26 Salary paid by Northwind LLC`,native:sal,amt:sal}));
+    });
+    [['3-000 Administration Expenses','3-100 Payroll Cost','3-101 Salaries-Contract Staff Admin',520,780,1],['3-000 Administration Expenses','3-500 Professional Charges','3-501 Audit & Accounting Fees',420,880,1],['4-000 Sales & Marketing Expenses','4-100 Payroll Cost-Sales','4-101 Salaries-Contract Staff Sales',3900,6200,0],['4-000 Sales & Marketing Expenses','4-300 Marketing','4-301 Digital Advertising',180,920,0],['5-000 Finance Cost','5-200 Other Finance Cost','5-201 Bank charges',240,430,1]].forEach(([c1,c2,c3,a,b,lk])=>{const v=between(R,a,b);
+      rows.push(finRow(R,m,{type:'Expense',c1,c2,c3,co:lk?'Northwind Solutions LK':'Northwind Group LLC',lkr:lk?v*318:0,amt:v}))});
+    rows.push(finRow(R,m,{type:'Budget',amt:Math.round(between(R,40000,46000)/10)*10}));
+  });return rows}
+const TKM='2026-09';
+function talentPrep(rows){const rate=+ST().sl.usd||318;return rows.map(r=>r.lkr?{...r,amt:r.lkr/rate}:r)}
+function talentK(){const k=KM(TKM);const rev=sum(k.filter(T('Revenue'))),cos=sum(k.filter(T('CoS'))),exp=sum(k.filter(T('Expense')));return{k,rev,cos,exp,np:rev-cos-exp,gp:rev-cos,clients:uniq(k.filter(T('Revenue')),'client').length,bill:uniq(k.filter(T('Revenue')),'staff').length,inv:uniq(k.filter(T('Revenue')),'doc').length}}
+const TC={rev:'#449880',cos:'#E34A4A',np:'#63982A',exp:'#E8834F'};
+const TSL=lay=>finSlicers(lay);
+const npCalc=rs=>sum(rs.filter(T('Revenue')))-sum(rs.filter(T('CoS')))-sum(rs.filter(T('Expense')));
+function talentPages(){
+ const data=genTalent();const base={grp:'Talent',data:()=>data,prep:talentPrep,W:1456,H:823,defaults:FIN_DEF()};
+ const monthColors=['#E8898C','#2B7A8C','#17375E','#8AB8E8','#63982A','#C47A1E','#6A8CB8','#A2C57A','#1D6B7A','#B87418'];
+ const mSeries=()=>uniq(F({}),'m').sort().map(m=>({name:m,key:m,color:monthColors[+m.slice(5)-1]}));
+ return [
+ {...base,id:'talent-exec',name:'Executive Summary',slicers:TSL({sel:[582,194],usd:[800,146,52],per:[972,216],date:[1214,220]}),render(){
+  const t=talentK();let s=finHeader({logo:'TALENT',tx:116,t1:'Talent -',t2:'Executive Summary',note:'KPIs show Sep 2026'});
+  s+=kpis({x:12,y:104,w:1432,h:106,panel:true,cards:[{l:'Revenue',v:num(t.rev,2),lc:'#3E9A7E',vc:'#3B8F73'},{l:'Cost of Sales (Period)',v:money(t.cos,2),lc:TC.cos},{l:'Total Expenses',v:money(t.exp,2),lc:TC.exp},{l:'Net Profit',v:money(t.np,2),lc:'#5E9A2B'},{l:'Net Margin %',v:pct(t.rev?t.np/t.rev:0),lc:'#3E9A7E',vc:'#3B8F73'},{l:'Client Count',v:t.clients,lc:'#6B3E12'},{l:'Talent Headcount',v:'24'},{l:'Billable Headcount',v:t.bill}]});
+  s+=card(12,222,860,314,'Revenue, Cost and Profit',(w,h)=>VCol({vid:'trcp',w,h,by:'m',sField:'type',legSize:13,series:[{name:'Revenue',key:'Revenue',color:TC.rev},{name:'Cost of Sales',key:'CoS',color:TC.cos},{name:'Net Profit',color:TC.np,calc:npCalc}]}));
+  s+=card(886,222,558,314,'Revenue by Client',(w,h)=>VCol({vid:'trbc',w,h,rows:F({vid:'trbc',where:T('Revenue')}),by:'q',sField:'client',legSize:11,series:[{name:LUM,key:LUM,color:'#5CC9A7'},{name:BPA,key:BPA,color:'#79A9B3'}]}),{sub:'Quarter Wise',tfs:12});
+  s+=card(12,550,666,266,'Revenue by Quarter',(w,h)=>VCol({vid:'trq',w,h,rows:F({vid:'trq',where:T('Revenue')}),by:'q',sField:'m',stacked:true,barMax:80,series:mSeries()}));
+  const rr=F({vid:'tcl'});const rev=sum(rr.filter(T('Revenue')));const cl=[...by(rr.filter(r=>r.client),'client')].map(([c,rs])=>{const a=sum(rs.filter(T('Revenue'))),b=sum(rs.filter(T('CoS')));return{c,a,b,sh:rev?a/rev:0,gp:a-b}});
+  s+=card(692,550,726,272,'Clients',VTable({vid:'tcl',rows:cl,hdr:'#4E95A0',tot:'#A7CCD2',totFg:'#14303F',fs:15,rowPad:6,defSort:{i:2,d:1},cf:x=>[['client',x.c]],cols:[{t:'CostClient',w:'30%',v:x=>x.c},{t:'Revenue Selected',w:'18%',a:'r',v:x=>money(x.a,2),s:x=>x.a},{t:'COGS per Client',w:'18%',a:'r',v:x=>money(x.b,2),s:x=>x.b},{t:'Revenue Share %',w:'17%',a:'r',v:x=>pct(x.sh),s:x=>x.sh},{t:'GP per Client',w:'17%',a:'r',v:x=>money(x.gp,2),s:x=>x.gp}],total:['Total',money(rev,2),money(sum(cl,x=>x.b),2),'100.00%',money(sum(cl,x=>x.gp),2)]}),{tfs:17});
+  return s}},
+ {...base,id:'talent-revenue',name:'Revenue',slicers:TSL({sel:[522,194],usd:[740,134,66],per:[902,230],date:[1178,218]}),render(){
+  const t=talentK();let s=finHeader({logo:'TALENT',tx:128,t1:'Talent -',t2:'Revenue',note:'KPIs show Sep 2026'});
+  s+=kpis({x:14,y:102,w:1404,h:104,gap:10,cards:[{l:'Revenue',v:num(t.rev,2),lc:'#3E9A7E',vc:'#3B8F73'},{l:'Cost of Sales (Period)',v:money(t.cos,2),lc:TC.cos},{l:'Gross Profit',v:num(t.gp,2),lc:'#6A8CB8',vc:'#6A8CB8'},{l:'Gross Margin %',v:pct(t.rev?t.gp/t.rev:0),lc:'#3D4E5E',vc:'#2E4A6B',b:'#2E4A6B'},{l:'Net Profit',v:money(t.np,2),lc:'#5E9A2B'},{l:'Net Margin %',v:pct(t.rev?t.np/t.rev:0),lc:'#3E6E1C'},{l:'Total Invoices',v:t.inv}]});
+  s+=card(24,222,656,388,'Revenue by Month',(w,h)=>VCol({vid:'trm',w,h,rows:F({vid:'trm',where:T('Revenue')}),by:'m',legend:false,barMax:90,fill:0.55,labSize:10,series:[{name:'Revenue',colors:['#B87418','#6A8CB8','#449880','#1D6B7A','#A2C57A']}]}));
+  s+=card(704,222,362,182,'Revenue by Quarter',(w,h)=>VCol({vid:'trq2',w,h,rows:F({vid:'trq2',where:T('Revenue')}),by:'q',sField:'m',stacked:true,barMax:42,padTop:6,legSize:9,tickFmt:v=>(v/1e6).toFixed(2)+'M',series:mSeries()}));
+  s+=card(1092,222,340,182,'Clients per Quarter',(w,h)=>VBar({vid:'tcq',w,h,rows:F({vid:'tcq',where:T('Revenue')}),by:'q',catW:56,legend:false,right:24,tickFmt:v=>v,labelFmt:v=>v,fill:0.6,series:[{name:'Clients',color:'#4A8F9A',calc:rs=>uniq(rs,'client').length}]}));
+  s+=card(704,416,362,194,'Revenue by Client',(w,h)=>`<div class="chip2">${perSelected()}</div>`+VBar({vid:'trc',w,h:h-28,rows:F({vid:'trc',where:T('Revenue')}),by:'client',catW:130,catSize:9,axis:false,legend:false,barMax:16,sortDesc:true,series:[{colors:['#79A9B3','#5CC9A7']}]}));
+  s+=card(1092,416,340,194,'Invoice Status',(w,h)=>VBar({vid:'tis',w,h,rows:F({vid:'tis',where:T('Revenue')}),by:'status',sField:'client',catW:56,axis:false,legend:true,legSize:9,stacked:true,barMax:14,catSize:10,series:[{name:LUM,key:LUM,color:'#6FA6AF',inside:v=>money(v,2)},{name:BPA,key:BPA,color:'#5CC9A7',inside:v=>money(v,2)}]}),{sub:'by transaction amount'});
+  s+=card(24,622,1408,182,'Invoice Lines',VTable({vid:'til',rows:F({vid:'til',where:T('Revenue')}),fs:12,defSort:{i:0,d:-1},cf:x=>[['status',x.status]],cols:[{t:'Txn Date',w:'12%',v:x=>usd(x.d),s:x=>x.d},{t:'Doc Number',w:'8%',v:x=>x.doc},{t:'Customer',w:'15%',v:x=>x.client},{t:'Billable Hours',w:'8%',a:'r',v:x=>x.hrs,s:x=>x.hrs},{t:'Item',w:'15%',v:x=>x.item},{t:'Amount',w:'10%',a:'r',v:x=>money(x.amt,x.amt%1?1:0),s:x=>x.amt},{t:'Status',w:'32%',v:x=>x.status,bg:x=>x.status==='Overdue'?'#E86A6A':'#BFE8D8',fg:x=>x.status==='Overdue'?'#7A1010':'#1E5E4A'}]}),{tfs:12});
+  return s}},
+ {...base,id:'talent-cos',name:'Cost of Sales',defaults:FIN_DEF('All'),slicers:TSL({sel:[582,194],usd:[800,146,52],per:[972,216],date:[1214,220]}),render(){
+  const t=talentK();const rv=t.k.filter(T('Revenue'));const hl=sum(rv.filter(r=>r.client===LUM),r=>r.hrs),hb=sum(rv.filter(r=>r.client===BPA),r=>r.hrs);
+  let s=finHeader({logo:'TALENT',tx:128,t1:'Talent -',t2:'Cost of Sales',note:'KPIs show Sep 2026',noteX:12});
+  s+=kpis({x:26,y:102,w:1414,h:106,gap:6,cards:[{l:'Cost of Sales (Period)',v:money(t.cos,2),lc:TC.cos},{l:'COGS Ratio %',v:pct(t.rev?t.cos/t.rev:0),lc:'#B87418'},{l:'Direct Labour',v:num(t.cos,2),lc:'#8B5A14'},{l:'Cost per Head',v:money(t.bill?t.cos/t.bill:0,2)},{l:'Lumora Billable Hours',v:hl},{l:'BPA Billable Hours',v:hb},{l:'Total Billable Hours',v:hl+hb},{l:'Working Days',v:weekdays(TKM)}]});
+  const last3=uniq(F({}),'m').sort().slice(-3);
+  s+=card(18,222,564,308,'Revenue vs Cost of Sales by Month',(w,h)=>VCol({vid:'tvc',w,h,rows:F({vid:'tvc',where:r=>last3.includes(r.m)}),by:'m',sField:'type',labSize:10,series:[{name:'Revenue',key:'Revenue',color:TC.rev},{name:'Cost of Sales',key:'CoS',color:TC.cos}]}));
+  s+=card(608,222,362,314,'Budget Overview',(w,h)=>VCol({vid:'tbo',w,h,rows:F({vid:'tbo',where:r=>last3.includes(r.m)}),by:'m',sField:'type',labSize:9,legSize:10,fill:0.8,bottom:38,catDy:30,catOnly:true,series:[{name:'Budget COGS',key:'Budget',color:'#1A6B7C'},{name:'Cost of Sales',key:'CoS',color:TC.cos},{name:'COGS Variance %',color:'#7A1F1F',noScale:true,showZero:true,minBar:2,labelBelow:true,fmt:v=>Math.round(v*100)+'%',calc:rs=>{const b=sum(rs.filter(T('Budget')));return b?(sum(rs.filter(T('CoS')))-b)/b:0}}]}));
+  const cr=F({vid:'tcc'});const cc=[...by(cr.filter(r=>r.type==='CoS'),'client')].map(([c,rs])=>{const hc=uniq(rs,'staff').length,hr=sum(cr.filter(r=>r.type==='Revenue'&&r.client===c),r=>r.hrs);const v=sum(rs);return{c,hc,v,hr,ph:hc?v/hc:0}});
+  const T1=sum(cc,x=>x.v),H1=sum(cc,x=>x.hc);
+  s+=card(1000,262,436,250,'Cost by Client',VTable({vid:'tcc',rows:cc,fs:12,width:'560px',cf:x=>[['client',x.c]],cols:[{t:'Client',w:'22%',v:x=>x.c},{t:'Billable Headcount',w:'15%',a:'r',v:x=>x.hc,s:x=>x.hc},{t:'COGS per Client',w:'20%',a:'r',v:x=>money(x.v,2),s:x=>x.v},{t:'Total Billable Hours',w:'18%',a:'r',v:x=>x.hr,s:x=>x.hr},{t:'Cost per Head',w:'25%',a:'r',v:x=>num(x.ph),s:x=>x.ph}],total:['Total',H1,money(T1,2),sum(cc,x=>x.hr),num(H1?T1/H1:0)]}),{sub:'COGS allocated by headcount',tfs:12});
+  s+=card(24,548,1412,242,'Cost of Sales Lines',VTable({vid:'tcl2',rows:F({vid:'tcl2',where:T('CoS')}),fs:12,defSort:{i:0,d:-1},cf:x=>[['client',x.client]],cols:[{t:'Txn Date',w:'7%',v:x=>usd(x.d),s:x=>x.d},{t:'Company',w:'14%',v:x=>x.co},{t:'Source',w:'5%',v:x=>x.src},{t:'Category',w:'27%',v:x=>x.cat},{t:'Description',w:'31%',v:x=>x.desc},{t:'Native Amount',w:'8%',a:'r',v:x=>num(x.native,2),s:x=>x.native},{t:'Amount USD',w:'8%',a:'r',v:x=>num(x.amt,2),s:x=>x.amt}]}),{tfs:12});
+  return s}},
+ {...base,id:'talent-expenses',name:'Expenses',slicers:TSL({sel:[582,194],usd:[800,146,52],per:[972,216],date:[1214,220]}),render(){
+  const t=talentK();const ek=t.k.filter(T('Expense'));const big=[...by(ek,'c2')].map(([c,rs])=>[c,sum(rs)]).sort((a,b)=>b[1]-a[1])[0];
+  let s=finHeader({logo:'TALENT',tx:190,t1:'Talent -',t2:'Expenses',note:'KPIs show Sep 2026'});
+  s+=kpis({x:12,y:104,w:1432,h:106,panel:true,cards:[{l:'Total Expenses',v:money(t.exp,2),lc:TC.exp},{l:'Cost of Sales (Period)',v:money(t.cos,2),lc:TC.cos},{l:'Expense Ratio %',v:pct(t.rev?t.exp/t.rev:0,1)},{l:'Largest Expense Category',v:big?big[0].replace(/^(\S+) /,'$1 '):'–',fs:18},{l:'Net Profit',v:money(t.np,2),lc:'#5E9A2B'},{l:'Expense per Head',v:money(t.exp/24,2)}]});
+  s+=card(12,222,860,314,'Revenue, Cost of Sales and Expenses by Month',(w,h)=>VCol({vid:'tre',w,h,by:'m',sField:'type',legSize:13,series:[{name:'Revenue',key:'Revenue',color:TC.rev},{name:'Cost of Sales',key:'CoS',color:TC.cos},{name:'Expenses',key:'Expense',color:TC.exp}]}));
+  s+=card(886,222,558,314,'Expenses by Category',(w,h)=>VPie({vid:'tep',w,h,rows:F({vid:'tep',where:T('Expense')}),by:'c1',colors:['#1A6B7C','#E8834F',NAVY]}));
+  const r=F({vid:'tcs'});const rev=sum(r.filter(T('Revenue')));const cs=sum(r.filter(T('CoS'))),ex=sum(r.filter(T('Expense')));
+  s+=card(12,550,472,266,'Cost Structure',(w,h)=>hbar({w,h,cats:['Cost of sales','Expenses','Net margin'],catW:76,catSize:10,max:1,step:0.25,tickFmt:v=>Math.round(v*100)+'%',labelFmt:v=>(v*100).toFixed(2)+'%',fill:0.6,barMax:42,legend:false,series:[{colors:['#D9302C','#E8834F','#5E9A2B'],values:[rev?cs/rev:0,rev?ex/rev:0,rev?Math.max(0,(rev-cs-ex)/rev):0]}]}),{sub:'As a % of Talent revenue'});
+  s+=card(510,550,932,266,'Expense Breakdown',matrix(),{sub:'click to expand'});
+  return s}}];
+}
+/* expandable matrix (Talent expenses) */
+function matrix(){
+  const st=ST();if(!st.exp)st.exp=['3-000 Administration Expenses','5-000 Finance Cost','5-200 Other Finance Cost'];
+  const rows=F({vid:'tmx',where:T('Expense')});let t='<div class="tw"><table class="tb mx" style="width:100%"><colgroup><col style="width:56%"><col style="width:44%"></colgroup><thead><tr><th class="c">Category</th><th class="c">Expenses Selected</th></tr></thead><tbody>';
+  const L1=[...by(rows,'c1')].sort((a,b)=>a[0].localeCompare(b[0]));
+  L1.forEach(([c1,r1])=>{const o1=st.exp.includes(c1);t+=`<tr data-exp="${esc(c1)}" class="clk"><td><span class="ic">${o1?'−':'+'}</span>${esc(c1)}</td><td class="r">${money(sum(r1),2)}</td></tr>`;
+    if(o1)[...by(r1,'c2')].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([c2,r2])=>{const o2=st.exp.includes(c2);t+=`<tr data-exp="${esc(c2)}" class="clk"><td style="padding-left:20px"><span class="ic">${o2?'−':'+'}</span>${esc(c2)}</td><td class="r">${money(sum(r2),2)}</td></tr>`;
+      if(o2)[...by(r2,'c3')].forEach(([c3,r3])=>{t+=`<tr><td class="leaf" style="padding-left:48px">${esc(c3)}</td><td class="r leafv">${money(sum(r3),2)}</td></tr>`})})});
+  return t+`<tr class="tot"><td>Total</td><td class="r">${money(sum(rows),2)}</td></tr></tbody></table></div>`;
+}
+
+/* ================= TECH data ================= */
+const TV=['CodeForge','Pixelboard','Stackwell','Promptly AI','Querybase','Testgrid','Deploy Cloud','Linkpro','Trackdesk','Qualia Lint','Neural Labs','Teamspace','Industry Council'];
+function genTech(){const R=rng(303),rows=[];const P=(m,o)=>rows.push(finRow(R,m,{co:'Northwind Group LLC',product:'Unallocated Tech',...o}));
+  MONTHS_FIN.forEach((m,i)=>{
+    if(i>=6)P(m,{type:'Revenue',co:'Northwind FZCO',product:'HireLoop',acct:'1-201 Tech-ATS Project',amt:i<9?between(R,140,250):between(R,138000,146000)});
+    if(i===9)P(m,{type:'Revenue',co:'Northwind Group LLC',product:'HireLoop',acct:'1-201 Tech-ATS Project',amt:between(R,138000,146000)});
+    const cos=i<6?between(R,9800,12600):between(R,3300,3700);
+    P(m,{type:'CoS',pay:1,stage:'P&L',ct:'Cost of Sales',acctId:'1150040017',acct:'Cost of Goods Sold:Direct Labour:Direct Cost-Payroll',amt:cos});
+    P(m,{type:'Other',grp:'Admin',pay:1,stage:'P&L',ct:'Other Tech Cost',acctId:'1150040011',acct:'Administration Expenses:Payroll Cost:Salaries-Contract Staff IT',amt:between(R,40,110)});
+    P(m,{type:'Other',grp:'Admin',pay:1,stage:'P&L',ct:'Other Tech Cost',acctId:'1150040059',acct:'Administration Expenses:Payroll Cost:Salaries-Management',amt:between(R,1200,1500)});
+    P(m,{type:'Other',grp:'S&M',pay:1,stage:'P&L',ct:'Other Tech Cost',acctId:'1150040018',acct:'Sales & Marketing Expenses:Payroll Cost- Sales:Salaries-Contract Staff Sales & Business Development',amt:between(R,2900,3600)});
+    P(m,{type:'Other',grp:'Admin',ct:'Other Tech Cost',stage:'P&L',acctId:'1150040072',acct:'Administration Expenses:IT Maintenance',amt:between(R,1500,2700)});
+    P(m,{type:'Other',grp:'S&M',ct:'Other Tech Cost',stage:'P&L',acctId:'1150040120',acct:'Sales & Marketing Expenses:Marketing',amt:between(R,200,700)});
+    const subTotal=i<6?between(R,1100,2400):[1520,1845,2960,2840][i-6];const vs=TV.slice();let left=subTotal;
+    vs.forEach((v,j)=>{let a=j===vs.length-1?left:Math.round(subTotal*between(R,0.02,0.16)*100)/100;if(j===6)a=-Math.round(subTotal*between(R,0.15,0.3)*100)/100;if(j===vs.length-1)a=left;left-=a;P(m,{type:'Subscription',grp:'Admin',vendor:v==='Deploy Cloud'?'Intercompany transfer':v,acctId:'1150040081',acct:'Software Subscriptions',amt:a})});
+    [['1150040132','Work in Progress:Work in Progress - Direct Labour','Emberline',4000,8800,1],['1150040132','Work in Progress:Work in Progress - Direct Labour','Unallocated Tech',300,2600,1],['1150040131','9-902 Work in Progress:Work in Progress - Direct Labour','Unallocated Tech',0,120,1],['1150040140','9-962 Work in Progress:Direct Overheads:Direct Overheads- Infrastructure Costs','Unallocated Tech',300,1300,0],['1150040141','Work in Progress:Direct Overheads:Direct Overhead-Other','Emberline',600,3200,0],['1150040142','Work in Progress:Direct Overheads:Direct Overheads-Licenses','Emberline',0,40,0]].forEach(([id,ac,p,a,b,pay])=>{
+      const v=i===9?(pay?0:between(R,a,b)):between(R,a,b)*(i>=6&&i<9?1.7:1);P(m,{type:'WIP',pay,stage:'WIP',ct:'WIP Cost',acctId:id,acct:ac,product:p,amt:v})});
+    if(i%2===0)P(m,{type:'Other',grp:'Admin',ct:'Other Tech Cost',stage:'P&L',product:'HireLoop',acctId:'1150040081',acct:'Software Subscriptions',amt:between(R,20,60)});
+  });return rows}
+const TKM2='2026-10';const XC={red:'#9E3125',blue:'#2463AD',amber:'#A9621D'};
+function techPages(){
+ const data=genTech();const base={grp:'Tech',data:()=>data,W:1456,H:823,defaults:FIN_DEF()};
+ return [
+ {...base,id:'tech-exec',name:'Executive Summary',slicers:finSlicers({sel:[740,194],per:[972,216],date:[1214,220]}),render(){
+  const k=KM(TKM2);const rev=sum(k.filter(T('Revenue'))),cos=sum(k.filter(T('CoS'))),pl=sum(k.filter(r=>['CoS','Other','Subscription'].includes(r.type)));
+  let s=finHeader({logo:'TECH',tx:128,t1:'Tech-',t2:'Executive Summary',note:'KPIs show Oct 2026'});
+  s+=kpis({x:12,y:104,w:1432,h:106,panel:true,cards:[{l:'Revenue',v:money(rev,2),lc:'#3E9A7E',vc:'#3B8F73'},{l:'Total P&amp;L Cost',v:money(pl,2),lc:'#1A5F5F',vc:'#1A4F50'},{l:'Balance Sheet WIP',v:money(sum(k.filter(T('WIP'))),2),lc:'#A9621D'},{l:'Tech Gross Profit',v:money(rev-cos,2)},{l:'Net Profit',v:money(rev-pl,2)}]});
+  const rv=[...by(F({vid:'tre',where:T('Revenue')}),r=>r.m+'|'+r.co)].map(([k2,rs])=>({m:k2.split('|')[0],c:rs[0].co.replace('Northwind ','').replace('Group ',''),co:rs[0].co,v:sum(rs)}));
+  s+=card(24,222,532,216,'Tech revenue by month and entity',VTable({vid:'tre',rows:rv,fs:12,defSort:{i:0,d:1},cf:x=>[['m',x.m],['co',x.co]],cols:[{t:'Month',w:'20%',ha:'center',v:x=>x.m},{t:'Company',w:'30%',ha:'center',v:x=>x.c},{t:'Revenue',w:'50%',a:'r',ha:'center',v:x=>money(x.v,2),s:x=>x.v}],total:['Total','',money(sum(rv,x=>x.v),2)]}),{tfs:11});
+  const sp=[{name:'Tech Cost of Sales',key:'CoS',color:XC.red},{name:'Tech Subscription Cost',key:'Subscription',color:XC.blue},{name:'Tech WIP Cost',key:'WIP',color:XC.amber}];
+  s+=card(24,452,764,350,'Tech Spend by Month',(w,h)=>VCol({vid:'tsm',w,h,by:'m',sField:'type',legSize:13,series:sp}));
+  s+=card(800,222,638,306,'Tech Spend by Quarter',(w,h)=>VCol({vid:'tsq',w,h,by:'q',sField:'type',barMax:22,legSize:13,series:sp}));
+  const mr=F({vid:'tmq'});const qs=uniq(mr,'q').sort();const types=[['CoS','Cost of Sales'],['Other','Other Tech Cost'],['Subscription','Subscription'],['WIP','WIP Cost']];
+  const mrows=types.map(([k2,n])=>({k:k2,n,vals:qs.map(q=>sum(mr.filter(r=>r.type===k2&&r.q===q)))}));mrows.forEach(x=>x.t=sum(x.vals,v=>v));
+  const tcol={v:'',bg:()=>NAVY,fg:()=>'#fff',st:'font-weight:700'};
+  s+=card(800,548,638,254,'Tech Spend by Quarter',VTable({vid:'tmq',rows:mrows,fs:12,rowPad:3,cf:x=>[['type',x.k]],cols:[{t:'Cost Type',w:'20%',ha:'center',v:x=>x.n},...qs.map((q,i)=>({t:q,w:(62/qs.length)+'%',a:'r',ha:'center',v:x=>money(x.vals[i],2),s:x=>x.vals[i]})),{...tcol,t:'Total',w:'18%',a:'r',ha:'center',v:x=>money(x.t,2),s:x=>x.t}],total:['Total',...qs.map((q,i)=>money(sum(mrows,x=>x.vals[i]),2)),money(sum(mrows,x=>x.t),2)]}),{tfs:12});
+  return s}},
+ {...base,id:'tech-product',name:'Product Profitability',slicers:finSlicers({sel:[668,194],per:[902,230],date:[1178,218]}),render(){
+  const k=KM(TKM2);const cost=k.filter(r=>r.type!=='Revenue');const un=sum(cost.filter(r=>r.product==='Unallocated Tech'));const all=sum(cost);
+  let s=finHeader({logo:'TECH',tx:128,t1:'Tech -',t2:'Product Profitability',note:'KPIs show Oct 2026'});
+  s+=kpis({x:110,y:114,w:1272,h:96,panel:true,cards:[{l:'Unallocated Cost %',v:pct(all?un/all:0),lc:'#555',vc:'#555'},{l:'Tech Total Investment',v:money(all,2),lc:'#1A5F5F',vc:'#1A4F50'},{l:'Products with Revenue',v:uniq(k.filter(T('Revenue')),'product').length,lc:'#2B6D5E',vc:'#2B6D5E'},{l:'Products with WIP',v:uniq(k.filter(r=>r.type==='WIP'&&r.product!=='Unallocated Tech'),'product').length,lc:'#4E7A1E',vc:'#4E7A1E'}]});
+  const r=F({vid:'tpp',where:r=>r.type!=='Revenue'});const pc=sum(r.filter(x=>x.product==='Unallocated Tech'))/(sum(r)||1);
+  s+=`<div class="callout" style="left:18px;top:222px;width:862px;background:#E3C7A5;color:#7A2A12">Product figures cover only costs that name a product in the ledger. ${(pc*100).toFixed(1)}% of Tech cost is unallocated and shown separately.</div>`;
+  const pr=[...by(r,'product')].map(([p,rs])=>({p,pl:sum(rs.filter(x=>x.type!=='WIP')),w:sum(rs.filter(T('WIP')))}));
+  s+=card(18,258,1056,218,'Tech cost and investment by product',VTable({vid:'tpp',rows:pr,fs:12,defSort:{i:0,d:-1},cf:x=>[['product',x.p]],cols:[{t:'Product',w:'26%',ha:'center',v:x=>x.p},{t:'P&amp;L Cost',w:'32%',a:'r',ha:'center',v:x=>x.pl?num(x.pl,2):'',s:x=>x.pl},{t:'WIP',w:'42%',a:'r',ha:'center',v:x=>x.w?num(x.w,2):'',s:x=>x.w}],total:['Total',num(sum(pr,x=>x.pl),2),num(sum(pr,x=>x.w),2)]}));
+  s+=`<div class="callout" style="left:18px;top:532px;width:862px;background:#9DB4CB;color:#17375E">3 Tech revenue accounts now exist — product revenue is reportable.</div>`;
+  const acc=[];[['1-200','Revenue Tech'],['1-201','Tech-ATS Project'],['1-202','Tech-Emberline Project']].forEach(a=>['Northwind Group LLC','Northwind Solutions LK','Northwind FZCO'].forEach(c=>acc.push({n:a[0],nm:a[1],c})));
+  s+=card(18,568,1420,234,'Tech Revenue Accounts',VTable({vid:'tra',rows:acc,fs:12.5,cols:[{t:'AcctNum',w:'20%',ha:'center',v:x=>x.n},{t:'Name',w:'42%',ha:'center',v:x=>x.nm},{t:'Company',w:'38%',ha:'center',v:x=>x.c}]}));
+  return s}},
+ {...base,id:'tech-payroll',name:'Payroll, Cost of Sales & WIP',slicers:finSlicers({sel:[728,194],per:[958,218],date:[1212,220],top:18}),render(){
+  const k=KM(TKM2);const pp=sum(k.filter(r=>r.pay&&r.stage==='P&L')),pw=sum(k.filter(r=>r.pay&&r.stage==='WIP')),pl=sum(k.filter(r=>['CoS','Other','Subscription'].includes(r.type)));
+  let s=finHeader({logo:'TECH',tx:134,t1:'Tech-',t2:'Payroll, Cost of Sales &amp; WIP',note:'KPIs show Oct 2026',noteX:12});
+  s+=kpis({x:24,y:112,w:1418,h:98,gap:10,cards:[{l:'Tech Payroll (P&amp;L)',v:money(pp,2),lc:'#A93226'},{l:'Tech Payroll (WIP)',v:pw?money(pw,2):'0',lc:'#A9621D'},{l:'Transferred to WIP',v:'0',lc:'#2463AD',vc:'#1F4E8C'},{l:'Tech Headcount',v:'13',lc:'#1E8A7A',vc:'#1A7466'},{l:'Payroll Share %',v:pct(pl?pp/pl:0),lc:'#1A5F5F',vc:'#1A4F50'}]});
+  s+=card(18,222,564,308,'Expensed versus Capitalised',(w,h)=>VCol({vid:'tec',w,h,rows:F({vid:'tec',where:r=>r.pay&&(r.type==='CoS'||r.type==='WIP')}),by:'m',sField:'stage',labSize:10,legSize:11,series:[{name:'Tech Payroll (P&L)',key:'P&L',color:XC.red},{name:'Tech Payroll (WIP)',key:'WIP',color:XC.amber}]}),{sub:'Direct labour recognised in the P&amp;L against labour capitalised to WIP',subIt:true});
+  const wr=[...by(F({vid:'twa',where:T('WIP')}),r=>r.acct+'|'+r.product)].map(([k2,rs])=>({a:rs[0].acct,p:rs[0].product,v:sum(rs)}));
+  s+=card(596,222,842,308,'WIP by Account',VTable({vid:'twa',rows:wr,fs:12,defSort:{i:0,d:1},cf:x=>[['acct',x.a],['product',x.p]],cols:[{t:'Category Account',w:'58%',v:x=>x.a},{t:'Product',w:'22%',v:x=>x.p},{t:'Amount USD',w:'20%',a:'r',v:x=>money(x.v,2),s:x=>x.v}],total:['Total','',money(sum(wr,x=>x.v),2)]}),{sub:'by Payee',subIt:true,tfs:12});
+  const pr=[...by(F({vid:'tpa',where:r=>r.pay}),r=>r.acctId+'|'+r.acct+'|'+r.stage)].map(([k2,rs])=>({id:rs[0].acctId,a:rs[0].acct,ct:rs[0].ct,sg:rs[0].stage,v:sum(rs)}));
+  s+=card(38,568,1344,236,'Tech Payroll by Account',VTable({vid:'tpa',rows:pr,fs:12,defSort:{i:0,d:1},cf:x=>[['acctId',x.id],['stage',x.sg]],cols:[{t:'Category Account Id',w:'15%',v:x=>x.id},{t:'Category Account',w:'35%',v:x=>x.a},{t:'Cost Type',w:'15%',v:x=>x.ct},{t:'Accounting Stage',w:'17%',v:x=>esc(x.sg)},{t:'Amount USD',w:'18%',a:'r',v:x=>money(x.v,2),s:x=>x.v}]}),{sub:'The same staff appear under different headings depending on the account each cost was posted to',subIt:true,tfs:12});
+  return s}},
+ {...base,id:'tech-expenses',name:'Expenses',slicers:finSlicers({sel:[746,194],per:[972,216],date:[1214,220]}),render(){
+  const k=KM(TKM2);const prev=KM('2026-09');const sub=sum(k.filter(T('Subscription'))),sp=sum(prev.filter(T('Subscription')));
+  let s=finHeader({logo:'TECH',tx:206,t1:'Tech-',t2:'Expenses',note:'KPIs show Oct 2026'});
+  s+=kpis({x:18,y:106,w:1414,h:98,gap:6,cards:[{l:'Tech Admin Expenses',v:money(sum(k.filter(r=>r.type==='Other'&&r.grp==='Admin')),2)},{l:'Tech S&amp;M Expenses',v:money(sum(k.filter(r=>r.type==='Other'&&r.grp==='S&M')),2)},{l:'Subscription Run Rate',v:money(sub,2),lc:'#1E8A7A',vc:'#1A7466'},{l:'Subscription per Head',v:money(sub/13,2),lc:'#555',vc:'#555'},{l:'Subscription Growth %',v:pct(sp?sub/sp-1:0),lc:'#A9621D'}]});
+  s+=card(12,222,860,556,'Subscription Cost MonthQuarter',(w,h)=>VCol({vid:'tsc',w,h,rows:F({vid:'tsc',where:T('Subscription')}),by:'m',legend:false,barMax:105,fill:0.45,tickFmt:v=>'$'+num(v),labSize:12,series:[{name:'Sub',colors:['#3F5A72','#47708C','#478A93','#4F9AA0','#5DA9A4']}]}));
+  const vr=[...by(F({vid:'tvn',where:T('Subscription')}),'vendor')].map(([v,rs])=>({v,a:sum(rs)}));
+  s+=card(898,246,540,522,'Top Vendors',VTable({vid:'tvn',rows:vr,fs:12,defSort:{i:0,d:1},cf:x=>[['vendor',x.v]],cols:[{t:'Vendor',w:'50%',ha:'center',v:x=>x.v},{t:'Tech Subscription Cost',w:'50%',a:'r',ha:'center',v:x=>money(x.a,2),s:x=>x.a}],total:['Total',money(sum(vr,x=>x.a),2)]}),{sub:'FY26 to date, by payee',subIt:true,tfs:12});
+  return s}}];
+}
+
+/* ================= COMMON data ================= */
+function genCommon(){const R=rng(404),rows=[];
+  const cats=[['Directors Remuneration',66000,66000,72000],['Payroll - Admin',0,0,0],['Marketing Expenses',4800,7200,0],['IT Maintenance',2700,3600,2800],['Finance Cost',2400,3400,340],['Office',1100,1600,460],['Depreciation',322,322,0],['Professional Charges',40,900,900],['Staff Welfare',20,60,0],['Communication',12,30,0],['Local Travel',0,0,0]];
+  const funcs=[['Salaries-Management',4300,4700],['Salaries-Contract Staff HR',3800,4100],['Salaries-Contract Staff Sales & Business Development',3600,3950],['Salaries-Contract Staff IT',2400,2700],['Salaries-Contract Staff FIN',2380,2620],['Salaries-Contract Staff ADMIN',1980,2200],['Salaries-Contract Staff Legal',200,270]];
+  const descs={'IT Maintenance':['Software Maintenance/Deploy Cloud - Cloud Service charges','Software Maintenance/Neural Labs subscription','Software Maintenance/Shieldpoint endpoint add-on','Software Maintenance/Workspace mail services'],'Marketing Expenses':['Paid social campaign','Event sponsorship','Design agency retainer'],'Finance Cost':['Bank charges','Card FX fees'],'Office':['Co-working day passes','Stationery','Courier']};
+  const cos=['Northwind Group LLC','Northwind Solutions LK','Northwind FZCO'];
+  MONTHS_FIN.forEach((m,i)=>{const swing=i===0?1.15:i===6?1.1:1;
+    cats.forEach(([c,a,b,bud])=>{
+      if(c==='Payroll - Admin'){funcs.forEach(([f,x,y])=>rows.push(finRow(R,m,{type:'Cost',cat:c,func:f,co:'Northwind Solutions LK',src:'Journal',desc:'Payroll/'+f,amt:between(R,x,y)})));return}
+      if(c==='Local Travel'){rows.push(finRow(R,m,{type:'Cost',cat:c,co:'Northwind Solutions LK',src:'Expense',desc:'Local travel claim reversal',amt:0}));return}
+      const tot=between(R,a,b)*(c==='Directors Remuneration'?1:swing);const parts=(descs[c]||[c]).length;const ds=descs[c]||[c+' charges'];
+      for(let k=0;k<parts;k++)rows.push(finRow(R,m,{day:k===0?1:irand(R,2,28),type:'Cost',cat:c,co:pick(R,cos),src:c==='Directors Remuneration'?'Journal':'Purchase',desc:ds[k]+' '+MONTHS[i].toUpperCase()+' 2026',amt:tot/parts}));
+      if(bud)rows.push(finRow(R,m,{type:'Budget',cat:c,amt:bud}));
+    });
+    rows.push(finRow(R,m,{type:'Budget',cat:'Payroll - Admin',amt:20500}));
+  });return rows}
+const CKM='2026-09';
+function commonPages(){
+ const data=genCommon();const base={grp:'Common',data:()=>data,W:1456,H:823,defaults:FIN_DEF()};
+ const CS=()=>finSlicers({sel:[752,194],per:[972,216],date:[1214,220]});
+ return [
+ {...base,id:'common-exec',name:'Executive Summary',slicers:CS(),render(){
+  const k=KM(CKM);const c=sum(k.filter(T('Cost'))),b=sum(k.filter(T('Budget'))),mg=sum(k.filter(r=>r.type==='Cost'&&r.cat==='Directors Remuneration'));
+  let s=finHeader({tx:98,t1:'Common-',t2:'Executive Summary',note:'KPIs show Sep 2026'});
+  s+=kpis({x:24,y:116,w:1424,h:100,panel:true,gap:4,cards:[{l:'Total Common Cost',v:money(c,2),lc:'#E34A4A',vc:'#E34A4A'},{l:'Common Budget',v:money(b,2)},{l:'Budget Variance %',v:pct(b?c/b-1:0)},{l:'Management Expenses',v:money(mg,2)},{l:'Common Cost ex Mgmt Exp.',v:money(c-mg,2)},{l:'Common Headcount',v:'17'},{l:'Cost per Head',v:money((c-mg)/17,2)}]});
+  const rr=F({vid:'cab'});const ms=uniq(rr,'m').sort();const varv=ms.map(m=>{const a=sum(rr.filter(r=>r.m===m&&r.type==='Cost')),bb=sum(rr.filter(r=>r.m===m&&r.type==='Budget'));return bb?a/bb-1:0});
+  s+=card(18,240,710,546,'Actual vs Budget by month',(w,h)=>VCol({vid:'cab',w,h,rows:rr,by:'m',sField:'type',legSize:13,fill:0.5,barMax:40,catOnly:true,series:[{name:'Common Cost',key:'Cost',color:'#E34A4A'},{name:'Common Budget',key:'Budget',color:NAVY}],legendItems:[{name:'Common Cost',color:'#E34A4A'},{name:'Common Budget',color:NAVY},{name:'Variance',color:'#5E9A2B'}],
+    line:{values:varv,min:-0.2,max:0.2,step:0.1,color:'#5E9A2B',tickFmt:v=>Math.round(v*100)+'%',fmt:v=>Math.round(v*100)+'%'}}));
+  const tr=F({vid:'ctr',ignore:['per'],where:T('Cost')});const tm=uniq(tr,'m').sort();
+  s+=card(784,240,656,546,'Cost trend, 12 months',(w,h)=>lineChart({w,h,cats:tm,legend:false,zero:false,series:[{name:'Common Cost',color:'#1A6B7C',values:tm.map(m=>sum(tr.filter(r=>r.m===m))),labels:true}],attr:i=>markAttr('ctr',[['m',tm[i]]])}));
+  return s}},
+ {...base,id:'common-breakdown',name:'Cost Breakdown',slicers:CS(),render(){
+  const k=KM(CKM);const c=sum(k.filter(T('Cost'))),mg=sum(k.filter(r=>r.type==='Cost'&&r.cat==='Directors Remuneration'));
+  let s=finHeader({tx:128,t1:'Common-',t2:'Cost Breakdown',note:'KPIs show Sep 2026',noteX:12});
+  s+=kpis({x:316,y:102,w:834,h:108,gap:10,cards:[{l:'Total Common Cost',v:money(c,2),lc:'#E34A4A',vc:'#E34A4A'},{l:'Management Expenses',v:money(mg,2)},{l:'Common Cost ex Directors',v:money(c-mg,2)}]});
+  s+=card(24,222,630,302,'Cost by Category',(w,h)=>VBar({vid:'ccc',w,h,rows:F({vid:'ccc',where:T('Cost')}),by:'cat',catW:156,catSize:10,labSize:9,legend:false,fill:0.55,sortDesc:true,labelFmt:v=>Math.abs(v)<0.5?'($0)':money(v),series:[{color:'#4A8F9A'}]}));
+  s+=card(680,222,752,302,'Payroll by Function.',(w,h)=>VBar({vid:'cpf',w,h,rows:F({vid:'cpf',where:r=>r.func}),by:'func',catW:300,catSize:10,labSize:9,legend:false,fill:0.55,sortDesc:true,series:[{color:'#4E7A1E'}]}));
+  const r=F({vid:'cct'});const cr=[...by(r,'cat')].map(([ct,rs])=>{const a=sum(rs.filter(T('Cost'))),b=sum(rs.filter(T('Budget')));return{ct,a,b,v:b?a-b:null}});
+  s+=card(24,538,546,264,'Category Breakdown',VTable({vid:'cct',rows:cr,fs:11,defSort:{i:1,d:-1},cf:x=>[['cat',x.ct]],cols:[{t:'CostCategory',w:'30%',v:x=>x.ct},{t:'Total Common Cost',w:'25%',a:'r',v:x=>money(x.a,2),s:x=>x.a},{t:'Common Budget',w:'24%',a:'r',v:x=>x.b?money(x.b,2):'',s:x=>x.b},{t:'Variance',w:'21%',a:'r',v:x=>x.v==null?'':num(x.v,2),s:x=>x.v??0}],total:['Total',money(sum(cr,x=>x.a),2),money(sum(cr,x=>x.b),2),num(sum(cr,x=>x.a)-sum(cr,x=>x.b),2)]}),{tfs:12});
+  const tx=F({vid:'ctd',where:r=>r.type==='Cost'&&r.amt});
+  s+=card(596,538,836,264,'Transaction Details',VTable({vid:'ctd',rows:tx,fs:12,hdr:'#449880',tot:'#449880',defSort:{i:0,d:1},cf:x=>[['cat',x.cat]],cols:[{t:'Txn Date',w:'10%',v:x=>usd(x.d),s:x=>x.d},{t:'Company',w:'17%',v:x=>x.co},{t:'Source',w:'9%',v:x=>x.src},{t:'Cost Category',w:'15%',v:x=>x.cat},{t:'Description',w:'34%',v:x=>x.desc},{t:'Amount USD',w:'15%',a:'r',v:x=>num(x.amt,2),s:x=>x.amt}],total:['Total','','','','',num(sum(tx),2)]}),{tfs:12});
+  return s}}];
+}
+
+/* ================= PROCUREMENT ================= */
+function genProc(){
+  const list=[[1,'Vantor Engineering – Main Unit','Pilot Trails','Vantor Engineering','2026-02-10','2026-05-01',38200,100],[3,'Vantor Engineering – Skid','Pilot Trails','Vantor Engineering','2026-03-12','2026-06-01',21400,100],[4,'Kestrel Fabrication – Main Unit','Pilot Trails','Kestrel Fabrication','2026-03-23','2026-04-20',16240,20],[6,'Flowmark – BPR','Pilot Trails','Flowmark','2026-04-13','2026-04-27',6800,100],[8,'Meteron – MFC','Pilot Trails','Meteron','2026-04-19','2026-05-15',2710.4,100],[2,'Vantor Engineering – PFA Tubes','Pilot Trails','Vantor Engineering','2026-05-29','2026-06-25',13529.6,100],[5,'Kestrel Fabrication – Skid','Pilot Trails','Kestrel Fabrication','2026-06-11','2026-06-25',2436,50],[11,'Pellucid Pharma – Pilot Trial Testing','Pilot Trails','Pellucid Pharma','2026-07-20','2026-08-30',0,100],[16,'Draftline – P&IDs','Contractors','Draftline','2026-03-18','2026-06-15',120,100],[17,'Orbis Safety – HAZOP Study','Contractors','Orbis Safety','2026-06-15','2026-06-29',1320,0],[23,'Halden Process – Blowdown Tank','Commercial','Halden Process','2026-06-26','2026-10-01',74800,30],[21,'Halden Process – ANFD HE','Commercial','Halden Process','2026-06-26','2026-10-01',86900,30],[22,'Halden Process – Reactor','Commercial','Halden Process','2026-07-10','2026-11-20',58200,40],[33,'3D Drawings – To be Quoted','Commercial','To be finalized','2026-08-26','2026-11-30',15640,0],[14,'Clearing Agent – To be Quoted','Commercial','To be finalized','','',0,0]];
+  const aw=['Automation','Electrical Components','Instrumentation','Piping','Valves','Pumps','Control Panel','Sampling System','Utilities','Safety Showers','Insulation','Scaffolding','Freight','Installation','Commissioning'];
+  aw.forEach((a,i)=>list.push([34+i,'Automation, Instrumentation & Electrical Components – '+a,i<6?'Commercial':'Pilot Trails','To be finalized','','',0,0]));
+  return list.map(([id,task,cat,sup,s,e,price,adv])=>{const paid=Math.round(price*adv)/100;const fully=price>0&&adv===100;const out=price-paid;
+    const stage=fully?'Fully Paid':(adv>0&&price>0?'Advance Paid':(price>0?'PI Received':'Awaiting Quote'));
+    let chk='';if(id===11)chk='100% advance but balance marked tbp';if(id===17)chk='No advance, balance still to be paid';if(id===33)chk='Priced but no payment terms';
+    return{id,task:`${task} (${id})`,cat,sup,s,e,price,adv,paid,out,stage:id===11?'Advance Paid':stage,quoted:price>0||id===11,po:price>0,advPaid:adv>0&&price>0,fully,chk,amt:price,q:price>0?'https://contoso-share.example/quotes/Q-'+(1000+id)+'.pdf':'',pon:price>0?'PO-'+(2400+id):''}});
+}
+function procHeader(tx){return `<div class="banner" style="left:24px;top:24px;width:1408px;height:80px"></div><div class="ptitle" style="left:${tx}px;top:48px"><span>Procurement</span> Tracker</div>`+slicers()}
+function procPages(){
+ const data=genProc();const sl=xs=>[{k:'cat',t:'drop',label:'Category',x:xs[0],w:190,y:36},{k:'stage',t:'drop',label:'Stage',x:xs[1],w:192,y:36,opts:['Awaiting Quote','PI Received','Advance Paid','Fully Paid']},{k:'sup',t:'drop',label:'Supplier',x:xs[2],w:192,y:36},{k:'_c',t:'clear',x:xs[3],w:116,y:40}];
+ const base={grp:'Procurement',data:()=>data,W:1456,H:823,bg:'#E6E6E6',defaults:{}};
+ const pastEnd=r=>r.e&&r.e<TODAY&&!r.fully&&r.out>0;const due30=r=>r.e&&r.e>=TODAY&&dayDiff(TODAY,r.e)<=30&&!r.fully;
+ return [
+ {...base,id:'proc-overview',name:'Overview',slicers:sl([628,836,1046,1262]),render(){
+  const r=F({});const tv=sum(r,x=>x.price),pd=sum(r,x=>x.paid);let s=procHeader(132);
+  s+=kpis({x:80,y:112,w:1296,h:106,gap:8,cards:[{l:'Total Value',v:money(tv,2)},{l:'Paid Total',v:money(pd,2),lc:'#5E9A2B'},{l:'Outstanding Balance',v:money(tv-pd,2),lc:'#B87418'},{l:'Paid %',v:pct(tv?pd/tv:0),lc:'#2B6D5E',vc:'#2B6D5E'},{l:'Items Awaiting Quote',v:r.filter(x=>x.stage==='Awaiting Quote').length},{l:'Data Issues',v:r.filter(x=>x.chk).length}]});
+  s+=card(42,232,424,334,'Items by Stage',(w,h)=>VBar({vid:'pis',w,h,rows:F({vid:'pis'}),by:'stage',cats:['Awaiting Quote','Advance Paid','Fully Paid','PI Received'],catW:100,legend:false,labels:false,tickFmt:v=>v,fill:0.5,series:[{color:'#4A8A96',calc:rs=>rs.length}]}));
+  s+=card(516,232,424,334,'Spend by Category',(w,h)=>VBar({vid:'psc',w,h,rows:F({vid:'psc'}),by:'cat',cats:['Pilot Trails','Commercial','Contractors'],catW:84,axis:false,padTop:14,fill:0.5,legSize:11,series:[{name:'Paid Total',color:'#5E9A2B',val:x=>x.paid},{name:'Outstanding Balance',color:'#B87418',val:x=>x.out}]}));
+  s+=card(990,232,424,334,'Outstanding by Supplier',(w,h)=>VBar({vid:'pos',w,h,rows:F({vid:'pos',where:x=>x.out>0}),by:'sup',catW:96,legend:false,catSize:10,fill:0.5,sortDesc:true,series:[{color:'#B87418',val:x=>x.out}]}));
+  s+=card(42,598,684,188,'Data-Check Table',VTable({vid:'pdc',rows:F({vid:'pdc',where:x=>x.chk}),fs:13,defSort:{i:2,d:1},cf:x=>[['id',x.id]],cols:[{t:'Row ID',w:'16%',a:'c',v:x=>x.id,s:x=>x.id},{t:'Task Name',w:'42%',v:x=>x.task},{t:'Data Check',w:'42%',v:x=>x.chk}]}),{tfs:12});
+  s+=card(742,598,682,188,'What changed since the last update',VTable({vid:'pwc',rows:[],fs:13,hdr:'#4A7238',empty:'',cols:[{t:'Item',w:'22%',v:x=>''},{t:'Category',w:'38%',v:x=>''},{t:'Change',w:'40%',v:x=>''}]}),{tfs:12});
+  return s}},
+ {...base,id:'proc-timeline',name:'Delivery Timeline',slicers:sl([640,850,1060,1272]),render(){
+  const r=F({});const lt=r.filter(x=>x.s&&x.e);let s=procHeader(116);
+  s+=kpis({x:232,y:126,w:1014,h:116,gap:6,cards:[{l:'Paid Total',v:money(sum(r,x=>x.paid),2),lc:'#5E9A2B'},{l:'Outstanding Balance',v:money(sum(r,x=>x.out),2),lc:'#B87418'},{l:'Past End Date Unpaid',v:r.filter(pastEnd).length,lc:'#E24B4A'},{l:'Due Next 30 Days',v:r.filter(due30).length,lc:'#C89034'},{l:'Avg Lead Time (Weeks)',v:lt.length?Math.round(sum(lt,x=>dayDiff(x.s,x.e))/lt.length/7):0,lc:'#3D5068',vc:'#3D5068'}]});
+  const rows=[];['Pilot Trails','Contractors','Commercial'].forEach(c=>{const it=lt.filter(x=>x.cat===c).sort((a,b)=>a.s.localeCompare(b.s));if(!it.length)return;rows.push({g:c});it.forEach(x=>rows.push({n:`${x.s} ${x.task}`,s:x.s,e:x.e,k:x.fully?'paid':(due30(x)?'due':'late'),p:x.adv&&!x.fully?addDays(x.s,Math.round(dayDiff(x.s,x.e)*x.adv/100)):null,id:x.id}))});
+  s+=card(24,256,1402,552,'Delivery Timeline',(w,h)=>`<div class="tw">${gantt(w-16,rows)}</div>`);
+  return s}},
+ {...base,id:'proc-payments',name:'Payment Details',slicers:sl([628,838,1050,1262]),render(){
+  const r=F({});let s=procHeader(132);
+  s+=kpis({x:198,y:112,w:1062,h:106,gap:10,cards:[{l:'Advance Total',v:money(sum(r.filter(x=>!x.fully),x=>x.paid)+sum(r.filter(x=>x.fully),x=>x.paid),2),lc:'#3E9A7E',vc:'#3B8F73'},{l:'Balance Total',v:money(sum(r,x=>x.out),2),lc:'#C89034',vc:'#C89034'},{l:'Fully Paid Items',v:r.filter(x=>x.fully).length,lc:'#5E9A2B',vc:'#5E9A2B'},{l:'Past End Date Unpaid',v:r.filter(pastEnd).length,lc:'#E24B4A',vc:'#E24B4A'}]});
+  const B=v=>v?'True':'False';const L=u=>u?`<span class="lnk">${u}</span>`:'';
+  s+=card(42,232,1366,548,'Payment Details',VTable({vid:'ppd',rows:F({vid:'ppd'}),fs:12.5,width:'1720px',defSort:{i:0,d:1},cf:x=>[['id',x.id]],cols:[{t:'Task Name',w:'19%',v:x=>x.task},{t:'Price USD',w:'5.5%',a:'r',v:x=>x.price?money(x.price,2):'',s:x=>x.price},{t:'Advance %',w:'5%',a:'r',v:x=>x.price?x.adv+'%':'',s:x=>x.adv},{t:'Paid USD',w:'5%',a:'r',v:x=>money(x.paid,2),s:x=>x.paid},{t:'Outstanding USD',w:'7%',a:'r',v:x=>x.price?money(x.out,2):'',s:x=>x.out,bg:x=>x.out>0?'#B87418':null},{t:'Is Quoted',w:'6%',a:'c',v:x=>B(x.quoted)},{t:'Is PO Issued',w:'6%',a:'c',v:x=>B(x.po)},{t:'Is Advance Paid',w:'6.5%',a:'c',v:x=>B(x.advPaid)},{t:'Is Fully Paid',w:'6%',a:'c',v:x=>B(x.fully)},{t:'Quotation',w:'17%',v:x=>L(x.q)},{t:'PO From Northwind',w:'17%',v:x=>x.pon}]}),{tfs:12});
+  return s}}];
+}
+/* gantt (procurement) */
+function gantt(w,rows){
+  const nameW=300,top=74,rh=31,H=top+rows.length*rh+8;const st=new Date('2026-02-01'),en=new Date('2026-12-15');
+  const X=d=>nameW+20+(new Date(d)-st)/(en-st)*(w-nameW-40);
+  let s=svgOpen(w,H);
+  s+=legendSvg([{name:'Due ≤ 30 Days',color:'#B87418'},{name:'Fully Paid',color:'#63982A'},{name:'Past End Date',color:'#E24B4A'}],0,12,12);
+  s+=`<text x="4" y="46" font-size="8" fill="#888">⌃  Collapse All</text>`;
+  ['Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m,i)=>{const xx=X(`2026-${String(2+i).padStart(2,'0')}-01`);s+=`<line x1="${xx}" x2="${xx}" y1="${top-14}" y2="${top-10}" stroke="#555"/><text x="${xx}" y="${top-18}" font-size="9" fill="#333" text-anchor="middle">${m} 2026</text>`});
+  s+=`<line x1="${nameW+20}" x2="${w-20}" y1="${top-10}" y2="${top-10}" stroke="#333"/><line x1="${nameW}" x2="${nameW}" y1="${top}" y2="${H}" stroke="#D0D0D0"/>`;
+  rows.forEach((r,i)=>{const y=top+i*rh;s+=`<line x1="0" x2="${w-20}" y1="${y}" y2="${y}" stroke="#E2E2E2"/>`;
+    if(r.g){s+=`<rect x="4" y="${y+11}" width="9" height="9" fill="none" stroke="#555"/><line x1="6" x2="11" y1="${y+15.5}" y2="${y+15.5}" stroke="#555"/><text x="18" y="${y+20}" font-size="11" font-weight="700" fill="#111">${esc(r.g)}</text>`}
+    else{s+=`<text x="18" y="${y+20}" font-size="11" font-style="italic" fill="#111">${esc(trunc(r.n,48))}</text>`;const x1=X(r.s),x2=X(r.e);const at=markAttr('pgt',[['id',r.id]]);
+      if(r.k==='paid')s+=`<rect x="${x1}" y="${y+6}" width="${x2-x1}" height="20" rx="3" fill="#63982A"${at}/>`;
+      else{const dark=r.k==='due'?'#B87418':'#E24B4A',light=r.k==='due'?'#E8C48E':'#F0A6A6';const xp=r.p?X(r.p):x1+2;s+=`<g${at}><rect x="${x1}" y="${y+6}" width="${x2-x1}" height="20" rx="3" fill="${light}"/><rect x="${x1}" y="${y+6}" width="${Math.max(2,xp-x1)}" height="20" rx="3" fill="${dark}"/></g>`}}});
+  const tx=X(TODAY);s+=`<line x1="${tx}" x2="${tx}" y1="${top-10}" y2="${H}" stroke="#333" stroke-dasharray="2,3"/>`;
+  return s+'</svg>';
+}
+
+/* ================= people (fictional) ================= */
+const FN_F=['Nadeesha','Ishara','Dilini','Sachini','Malsha','Nimesha','Oshini','Tharushi','Sanduni','Anjali','Meera','Priya','Kavindi','Hasini','Shenali','Rashmi','Yasodha','Imasha','Chamathka','Piumi','Leah','Sofia','Elena','Hiruni','Methmi','Nethmi','Dulani','Kaveesha','Sewwandi','Vinuri'];
+const FN_M=['Kavin','Ruwan','Tharindu','Heshan','Chamod','Yasith','Ravindu','Lahiru','Pramod','Arjun','Rohan','Kasun','Dinuka','Sahan','Isuru','Nuwan','Malith','Janaka','Pasindu','Thilina','Daniel','Marcus','Jonah','Sameera','Hasitha','Gihan','Dulaj','Viraj','Akash','Supun'];
+const LN=['Perera','Fernando','Silva','Jayasinghe','Wickrama','Gunasekara','Bandara','Herath','Dias','Ranasinghe','Karunaratne','Weerasinghe','Abeysekara','Samaraweera','Nanayakkara','Kumara','Peiris','Gamage','Ekanayake','Wijeratne','Cooray','Patel','Iyer','Khan','Reed','Morgan','Hale','Brooks','Senevi','Liyanage','Madushan','Rathnayake','Jayawardena','Amarasinghe','Pathirana'];
+function people(R,n){const used=new Set(),out=[];while(out.length<n){const g=R()<0.5?'Male':'Female';const f=pick(R,g==='Male'?FN_M:FN_F),l=pick(R,LN);const nm=f+' '+l;if(used.has(nm))continue;used.add(nm);out.push({name:nm,gender:g})}return out}
+
+/* HR master */
+const DEPTS=[['Outsourcing - Lumora','Talent',14],['Helixa Labs','Health',11],['Innovations','Innovation',10],['Software Development','Tech',10],['People & Culture','Shared Services',6],['IT','Shared Services',5],['Leadership','Shared Services',4],['Admin & Operations','Shared Services',4],['Finance','Shared Services',4],['Outsourcing - Brightpath','Talent',4],['Talent Acquisition','Talent',4],['Marketing','Shared Services',3],['Product Development','Tech',3],['Project Management Operations','Tech',3],['Talent - Sales','Talent',3],['Legal','Shared Services',2],['Procurement','Shared Services',2],['Process Excellence','Shared Services',1]];
+const DESIG={'Outsourcing - Lumora':['Software Engineer','QA Engineer','Senior Software Engineer','Data Engineer'],'Helixa Labs':['Research Scientist','Lab Analyst','Senior Procurement Executive','Process Engineer'],'Innovations':['Product Researcher and Analyst','Innovation Associate','Design Strategist'],'Software Development':['Full Stack Developer','Associate Tech Lead','DevOps Engineer','UI Engineer'],'People & Culture':['HR Executive','Learning and Development Executive','Head of People and Culture'],'IT':['IT Engineer','Trainee IT Engineer','IT Manager','Intern - Data Analyst','Associate DevOps Engineer'],'Leadership':['Chief Operating Officer','Chief Technology Officer','Director'],'Admin & Operations':['Operations Executive','Executive Operations Coordinator','Executive Assistant'],'Finance':['Financial Controller','Accountant','Accounts Executive'],'Outsourcing - Brightpath':['Content Writer','Graphic Designer','Account Executive'],'Talent Acquisition':['Talent Acquisition Executive','Recruiter'],'Marketing':['Content Lead','Marketing Executive'],'Product Development':['Product Consultant','Business Analyst'],'Project Management Operations':['Associate Project Manager','Project Coordinator'],'Talent - Sales':['Business Development Specialist','Account Manager'],'Legal':['Legal Executive','Legal Counsel'],'Procurement':['Procurement Executive'],'Process Excellence':['Process Analyst']};
+function genEmployees(){const R=rng(505);const out=[];let id=20;
+  DEPTS.forEach(([d,v,n])=>{const extra=Math.round(n*0.3);const ppl=people(R,n+extra);ppl.forEach((p,i)=>{id+=irand(R,1,3);
+    const inactive=i>=n;const c=R();const country=d.startsWith('Outsourcing')||R()<0.86?'Sri Lanka':(c<0.6?'India':c<0.92?'USA':'UK');
+    const type=d==='Leadership'&&i<3?'Director':(R()<0.04||d==='IT'&&i===3?'Intern':'Contractor');
+    const age=irand(R,21,49);const months=pick(R,[2,4,5,8,9,10,11,12,12,18,24]);const start=addDays('2026-11-09',-irand(R,20,900));
+    const end=addDays(TODAY,irand(R,-25,420));const dd=dayDiff(TODAY,end);
+    const lk=country==='Sri Lanka';
+    out.push({id,name:p.name,gender:p.gender,dept:d,vert:v,desig:pick(R,DESIG[d]),type,country,entity:lk?'Northwind Solutions LK':country==='India'?'Northwind FZCO':'Northwind Group LLC',
+      race:lk?pick(R,['Sinhalese','Sinhalese','Sinhalese','Tamil','Moor','Burgher']):'Other',religion:lk?pick(R,['Buddhism','Buddhism','Buddhism','Buddhism','Hinduism','Islam','Roman Catholic','Christian']):pick(R,['Hinduism','Christian','Agnostic']),
+      marital:R()<0.5?'Married':'Unmarried',age,ageGrp:age<25?'Under 25':age<35?'25-34':age<45?'35-44':'45-54',status:inactive?'Inactive':'Active',
+      band:months<3?'<3 Months':months<6?'3–6 Months':months<=12?'6–12 Months':'1–2 Years',start,end,expiry:dd<0?'Expired':dd<=30?'0–30 Days':dd<=60?'30–60 Days':dd<=90?'60–90 Days':'90+ Days',
+      client:d==='Outsourcing - Lumora'?'Lumora':d==='Outsourcing - Brightpath'?'Brightpath':'',bal:Math.round(between(R,0,10)*2)/2})})});
+  return out}
+let _EMP;const EMP=()=>_EMP||(_EMP=genEmployees());
+
+/* HR header */
+function hrHeader(t1,t2,o={}){return `<div class="banner hrb" style="left:8px;top:14px;width:1222px;height:92px"></div><svg class="abs" style="left:24px;top:30px" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">${MARK(29,29,26)}</svg><div class="ptitle" style="left:${o.tx||115}px;top:34px;font-size:${o.fs||25}px"><span>${t1}</span> ${t2}</div>`+slicers()}
+const hrS=(defs)=>defs.map(([k,label,x,w,extra])=>({k,t:'drop',label,x,w:w||138,y:31,h:56,st:'white',...(extra||{})})).concat([{k:'_c',t:'clear',label:'Clear all filters',x:1074,w:116,y:42,h:36,st:'pill'}]);
+const HRBASE={grp:'People (HR)',W:1240,H:1021,bg:'#F3F4F6'};
+function hcard(x,y,w,h,title,inner,o={}){return card(x,y,w,h,title,inner,{tc:true,tfs:13,cls:'hr',...o})}
+
+function hrPages(){
+ const E=EMP();
+ const act=()=>F({where:r=>r.status==='Active'});
+ const pages=[];
+ /* ---- Workforce ---- */
+ pages.push({...HRBASE,id:'hr-workforce',name:'Workforce Overview',data:()=>E,slicers:hrS([['country','Country',467],['dept','Department',631],['vert','Business Vertical',783],['entity','Entity',934]]),render(){
+  const a=act(),all=F({});let s=hrHeader('Workforce','Overview');
+  const exp30=a.filter(r=>r.expiry==='0–30 Days');
+  s+=tiles([{x:35,y:136,w:140,h:128,bg:'#4F6B82',icon:'👥',v:a.length,l:'Total Staff'},{x:198,y:136,w:140,h:128,bg:'#1EBF95',icon:'✅',v:a.length,l:'Active Staff'},{x:373,y:136,w:140,h:128,bg:'#E8483D',icon:'⛔',v:all.length-a.length,l:'Inactive Staff'},{x:537,y:136,w:140,h:128,bg:'#305C96',icon:'🤝',v:a.filter(r=>r.type==='Contractor').length,l:'Contractors'},{x:712,y:136,w:140,h:128,bg:'#7A4F7E',icon:'🌐',v:a.filter(r=>r.client).length,l:'Outsourcing'},{x:887,y:136,w:140,h:128,bg:'#59A9E0',icon:'🎓',v:a.filter(r=>r.type==='Intern').length,l:'Interns'},{x:1062,y:136,w:140,h:128,bg:'#F39C12',icon:'⚠️',v:exp30.length,l:'Expiring in 30 Days',nfs:28}]);
+  s+=hcard(130,276,978,138,'Staff Details',VTable({vid:'hsd',rows:F({vid:'hsd',where:r=>r.status==='Active'}),fs:10,hdr:'#2E9C7E',defSort:{i:2,d:1},cf:r=>[['id',r.id]],cols:[{t:'Staff ID',w:'11%',v:r=>r.id,s:r=>r.id},{t:'Staff Name',w:'19%',v:r=>r.name},{t:'Department',w:'16%',v:r=>r.dept},{t:'Designation',w:'19%',v:r=>r.desig},{t:'Staff Type',w:'19%',v:r=>r.type},{t:'Country',w:'16%',v:r=>r.country}]}),{pad:6});
+  s+=hcard(35,428,560,290,'Department Headcount',(w,h)=>`<div class="tw">${VBar({vid:'hdh',w:w-10,rowH:15.6,rows:F({vid:'hdh',where:r=>r.status==='Active'}),by:'dept',catW:160,catSize:8,labSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.72,series:[{color:'#4A6C8C',calc:rs=>rs.length}]})}</div>`);
+  s+=hcard(653,428,560,290,'Outsourcing Workforce Breakdown by Client',(w,h)=>VBar({vid:'hoc',w,h,rows:F({vid:'hoc',where:r=>r.status==='Active'&&r.client}),by:'client',catW:100,catSize:9,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.8,barMax:56,series:[{colors:['#5B9CCF','#6FA5B0'],calc:rs=>rs.length}]}));
+  s+=hcard(35,730,303,246,'Staff Type Distribution',(w,h)=>VPie({vid:'hst',w,h,rows:F({vid:'hst',where:r=>r.status==='Active'}),by:'type',keys:['Contractor','Director','Intern'],colors:['#1D4E6B','#2BC29A','#3A87C8'],calc:rs=>rs.length,labelFmt:(v,p)=>(p*100).toFixed(2)+'%',labSize:9}));
+  s+=hcard(385,730,303,246,'Staff Contract Period',(w,h)=>VCol({vid:'hcp',w,h,rows:F({vid:'hcp',where:r=>r.status==='Active'}),by:'band',cats:['<3 Months','3–6 Months','6–12 Months','1–2 Years'],legend:false,labSize:9,fill:0.75,barMax:46,catSize:8,tickFmt:v=>v,labelFmt:v=>v,axisTitle:'Tenure Band',bottom:34,series:[{color:'#B888AE',calc:rs=>rs.length}]}));
+  s+=hcard(735,730,478,72,'Upcoming Contract Expiry (Next 30 Days)',VTable({vid:'hue',rows:F({vid:'hue',where:r=>r.status==='Active'&&r.expiry==='0–30 Days'}),fs:8,hdr:'#F39C12',hfs:7,defSort:{i:2,d:1},cols:[{t:'Staff ID',w:'12%',v:r=>r.id},{t:'Staff Name',w:'30%',a:'c',v:r=>r.name},{t:'Contract End Date',w:'30%',a:'c',v:r=>{const [y,m,d]=r.end.split('-');return `${+d} ${MONTHS[+m-1]} ${y}`},s:r=>r.end},{t:'Department',w:'28%',a:'c',v:r=>r.dept}]}),{pad:5});
+  s+=hcard(735,814,478,162,'Contract Expiry Overview',(w,h)=>VBar({vid:'hco',w,h,rows:F({vid:'hco',where:r=>r.status==='Active'}),by:'expiry',cats:['Expired','0–30 Days','30–60 Days','60–90 Days','90+ Days'],catW:70,catSize:8,labSize:8,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.7,series:[{colors:['#D7191C','#4A6C8C','#F7A27A','#98E1D4','#1E8A73'],calc:rs=>rs.length}]}));
+  return s}});
+ /* ---- Demographics ---- */
+ pages.push({...HRBASE,id:'hr-demographics',name:'Employee Demographics',data:()=>E,slicers:hrS([['vert','Business Vertical',409],['gender','Gender',579],['race','Race',751],['marital','Marital Status',922]]),render(){
+  let s=hrHeader('Employee','Demographics',{tx:101});const W=r=>r.status==='Active';
+  s+=hcard(18,130,716,296,'Department by Gender',(w,h)=>`<div class="tw">${VBar({vid:'hdg',w:w-10,rowH:15,rows:F({vid:'hdg',where:W}),by:'dept',sField:'gender',stacked:true,catW:165,catSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labels:false,series:[{name:'Male',key:'Male',color:'#4CBF7C',calc:rs=>rs.filter(r=>r.gender==='Male').length},{name:'Female',key:'Female',color:'#4C5068',calc:rs=>rs.filter(r=>r.gender==='Female').length}]})}</div><div class="legc"><i style="background:#4CBF7C"></i>Male <i style="background:#4C5068"></i>Female</div>`,{tfs:15});
+  s+=hcard(770,130,437,366,'Country Distribution',(w,h)=>VCol({vid:'hcd',w,h,rows:F({vid:'hcd',where:W}),by:'country',legend:false,sortDesc:true,fill:0.8,barMax:80,tickFmt:v=>v,labelFmt:v=>v,labSize:9,catSize:8,axisTitle:'Country',bottom:34,series:[{color:'#20999E',calc:rs=>rs.length}]}),{tfs:15});
+  s+=hcard(18,446,716,262,'Age Group Distribution',(w,h)=>VBar({vid:'hag',w,h,rows:F({vid:'hag',where:W}),by:'ageGrp',cats:['45-54','35-44','25-34','Under 25'],catW:60,catSize:9,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.78,barMax:40,series:[{color:'#1D4E6B',calc:rs=>rs.length}]}),{tfs:15});
+  s+=hcard(788,516,419,226,'Gender Distribution',(w,h)=>VPie({vid:'hgd',w,h,rows:F({vid:'hgd',where:W}),by:'gender',keys:['Male','Female'],colors:['#4CBF7C','#4C5068'],donut:0.6,calc:rs=>rs.length,labelFmt:(v,p)=>(p*100).toFixed(1)+'%',labSize:9}),{tfs:15});
+  s+=hcard(18,726,716,262,'Religion Distribution',(w,h)=>VBar({vid:'hrl',w,h,rows:F({vid:'hrl',where:W}),by:'religion',catW:90,catSize:9,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.78,series:[{colors:['#C0714C','#3D9A5A','#62E0B8','#888','#C08AB5','#2A9FB1'],calc:rs=>rs.length}]}),{tfs:15});
+  s+=hcard(788,760,419,228,'Marital Status Breakdown',(w,h)=>VPie({vid:'hms',w,h,rows:F({vid:'hms',where:W}),by:'marital',keys:['Married','Unmarried'],colors:['#2A6496','#7E4F75'],donut:0.6,calc:rs=>rs.length,labelFmt:(v,p)=>(p*100).toFixed(2)+'%',labSize:9}),{tfs:15});
+  return s}});
+ /* ---- Onboarding ---- */
+ const R=rng(606);const J=people(R,25).map((p,i)=>{const d=pick(R,DEPTS);const docsT=pick(R,[10,12,14,15,15,17]);const rec=Math.min(docsT,irand(R,0,docsT));const rag=R()<0.7?'Red':R()<0.25?'Amber':'Green';
+   const start=addDays(TODAY,irand(R,-60,40));const offer=addDays(start,-irand(R,30,70));
+   return{name:p.name,desig:pick(R,DESIG[d[0]]),dept:d[0],vert:d[1],offer:R()<0.12?'N/A':usd(offer),rag,docT:docsT,docR:rec,doc:rec>=docsT?'Complete':'Pending',pre:R()<0.16?'Complete':'In Progress',resig:R()<0.1?'N/A':usd(addDays(offer,7)),acc:R()<0.3?'Yes':'No',docEta:usd(addDays(offer,14)),docEtaIso:addDays(offer,14),start,stage:dayDiff(start,TODAY)<0?'Not Started':dayDiff(start,TODAY)<=30?'First 30 Days':'First 90 Days'}});
+ pages.push({...HRBASE,id:'hr-onboarding',name:'Onboarding Tracker',data:()=>J,slicers:hrS([['dept','Department',438],['vert','Business Vertical',602],['rag','RAG Status',766,138,{opts:['Red','Amber','Green']}],['doc','Doc Status',930,138,{opts:['Complete','Pending']}]]),render(){
+  const r=F({});let s=hrHeader('Onboarding','Tracker',{tx:110});
+  s+=tiles([{x:35,y:124,w:163,h:117,bg:'#4F6B82',icon:'📋',v:r.length,l:'Total Staff'},{x:277,y:124,w:163,h:117,bg:'#46C9B0',icon:'✅',v:r.filter(x=>x.doc==='Complete').length,l:'Docs Completed'},{x:519,y:124,w:163,h:117,bg:'#E08A35',icon:'📁',v:r.filter(x=>x.doc==='Pending').length,l:'Docs Pending'},{x:761,y:124,w:163,h:117,bg:'#E22F2F',icon:'🔴',v:r.filter(x=>x.rag==='Red').length,l:'Red RAG'},{x:1003,y:124,w:163,h:117,bg:'#5B9FD6',icon:'📅',v:r.filter(x=>x.start>=TODAY&&dayDiff(TODAY,x.start)<=30).length,l:'Joining Next 30d'}]);
+  const dot={Red:'#E22F2F',Amber:'#F28C38',Green:'#2BB673'};
+  s+=hcard(36,288,418,196,'RAG Status Summary',(w,h)=>VBar({vid:'orag',w,h,rows:F({vid:'orag'}),by:'rag',cats:['Red','Amber','Green'],catW:62,catSize:9,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.75,catIcon:(i,cy)=>`<circle cx="12" cy="${cy}" r="5" fill="${dot[['Red','Amber','Green'][i]]}" stroke="#333" stroke-width=".5"/>`,series:[{colors:['#E83A3A','#F59A6A','#6FD8C4'],calc:rs=>rs.length}]}),{tfs:11});
+  s+=hcard(36,508,418,210,'Preboarding Status',(w,h)=>VBar({vid:'opre',w,h,rows:F({vid:'opre'}),by:'pre',cats:['Complete','In Progress'],catW:72,catSize:9,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.7,series:[{colors:['#3A9682','#E08A35'],calc:rs=>rs.length}]}),{tfs:11});
+  s+=hcard(479,288,372,430,'Document Completion Rate',(w,h)=>VBar({vid:'odc',w,h,rows:F({vid:'odc'}),by:'name',catW:96,catSize:8,legend:false,tickFmt:v=>v,inLabels:true,labSize:8,fill:0.7,barMax:16,labelFmt:v=>v,cats:uniq(F({vid:'odc'}),'name').sort(),max:20,step:5,series:[{calc:rs=>rs[0].docR,colors:uniq(F({vid:'odc'}),'name').sort().map(n=>{const x=J.find(j=>j.name===n);return x.docR>=x.docT?'#1D4E6B':x.rag==='Red'&&x.docR<4?'#E8483D':x.docR>x.docT*0.5?'#1EBF95':'#E08A35'})}]}),{tfs:11});
+  const pink='#F8D7D7',mint='#D5F5E3';
+  s+=hcard(876,288,324,184,'Resignation Timeline &amp; ETA',VTable({vid:'ort',rows:F({vid:'ort'}),fs:9,hfs:8.5,defSort:{i:0,d:1},cf:x=>[['name',x.name]],cols:[{t:'Name',w:'40%',v:x=>x.name},{t:'Resignation LetterETA (Offer Accepted + 7d)',w:'32%',v:x=>x.resig,bg:x=>x.acc==='Yes'?mint:pink},{t:'ResignationAcceptance Received?',w:'28%',v:x=>x.acc}]}),{tfs:12,pad:6});
+  s+=hcard(876,498,324,220,'Doc Collection ETA - Overdue',VTable({vid:'oeta',rows:F({vid:'oeta'}),fs:9,hfs:8.5,width:'380px',defSort:{i:0,d:1},cf:x=>[['name',x.name]],cols:[{t:'Name',w:'34%',v:x=>x.name},{t:'Doc CollectionETA(Offer Accepted + 14d)',w:'26%',v:x=>x.docEta,bg:x=>x.docEtaIso<TODAY&&x.docR<x.docT?pink:mint},{t:'Docs Received(x / Total)',w:'20%',v:x=>`${x.docR}/${x.docT}`},{t:'Remarks',w:'20%',v:x=>x.docR>=x.docT?'All received':'Sent reminder'}]}),{tfs:12,pad:6});
+  s+=hcard(36,760,568,214,'Full Onboarding Tracker',VTable({vid:'oft',rows:F({vid:'oft'}),fs:8.5,width:'760px',defSort:{i:0,d:1},cf:x=>[['name',x.name]],cols:[{t:'Name',w:'18%',v:x=>x.name},{t:'Designation',w:'31%',v:x=>x.desig},{t:'Department',w:'21%',v:x=>x.dept},{t:'Vertical',w:'14%',v:x=>x.vert},{t:'Offer Sent Date',w:'16%',v:x=>x.offer}]}),{tfs:12,pad:6});
+  s+=hcard(640,760,568,214,'New Joiner Monitoring',VTable({vid:'onj',rows:F({vid:'onj',where:x=>x.start<=TODAY}),fs:8.5,defSort:{i:2,d:-1},cf:x=>[['name',x.name]],cols:[{t:'Name',w:'33%',v:x=>x.name},{t:'Department',w:'33%',v:x=>x.dept},{t:'Start  Date',w:'14%',v:x=>usd(x.start),s:x=>x.start},{t:'Joiner Stage',w:'20%',v:x=>`<span class="dotc" style="background:${x.stage==='First 30 Days'?'#E22F2F':'#F2E86B'}"></span>${x.stage}`,bg:x=>x.stage==='First 30 Days'?'#FADBD8':'#FDFBE2'}]}),{tfs:12,pad:6});
+  return s}});
+ /* ---- Recruitment ---- */
+ const R2=rng(707);const POS=['Head of Sales','Business Development','Account Manager','AI Engineer','Associate Project Manager','Associate Tech Lead (AI)','Business Analyst','Business Analyst RPA','Business Development | Pharma Outbound','Business Development Executive','Business Development Specialist','Caller Center Representative','Content Lead','Customer Onboarding & Success Executive','Delivery Manager','Full Stack Developer','Growth Marketing Specialist','Lead Generation','Marketing Executive','Mechanical Engineer','Product Consultant','Researcher','Sales & Business Development Executive (HR Tech)','Senior Data Analyst - Research & Analytics','Senior Procurement Executive'];
+ const PAN=['Kasun','Dilini','Ruwan','Hasini','Malith','Priya','Gihan, Sahan','Rashmi, Nuwan'];
+ const C=people(R2,209).map(p=>{const s1=pick(R2,['Rejected','Rejected','Rejected','Interview Canceled','Selected for Next Round','Pending Feedback','Shortlisted']);const two=s1==='Selected for Next Round';const d=pick(R2,DEPTS);const mi=irand(R2,2,10);
+   return{name:p.name,month:['January','February','March','April','May','June','July','August','September','October'][mi-1],mi,pos:pick(R2,POS),p1:pick(R2,PAN),s1,p2:two?pick(R2,PAN):'',s2:two?pick(R2,['Rejected','Offer Accepted','Pending Feedback','Offer Declined']):'',dept:d[0],vert:d[1],start:two&&R2()<0.4?pick(R2,['Nov 2026','Dec 2026']):'',interviewed:s1!=='Interview Canceled'}});
+ pages.push({...HRBASE,id:'hr-recruitment',name:'Recruitment Tracker',data:()=>C,slicers:hrS([['dept','Department',409],['vert','Business Vertical',572],['start','Start Date',741],['s2','2nd Status',905]]),render(){
+  const r=F({});let s=hrHeader('Recruitment','Tracker',{tx:126});
+  const sl=r.filter(x=>x.s1==='Shortlisted'||x.s1==='Selected for Next Round').length;
+  s+=tiles([{x:210,y:130,w:140,h:128,bg:'#4F6B82',icon:'👥',v:r.length,l:'Candidates Screened'},{x:385,y:130,w:140,h:128,bg:'#1EBF95',icon:'⭐',v:sl,l:'Shortlisted'},{x:560,y:130,w:140,h:128,bg:'#2F80C9',icon:'🎙️',v:r.filter(x=>x.interviewed).length,l:'Interviews Conducted'},{x:736,y:130,w:140,h:128,bg:'#2DB55D',icon:'🤝',v:r.filter(x=>x.s2==='Offer Accepted').length,l:'Offer Accepted'},{x:911,y:130,w:140,h:128,bg:'#E8483D',icon:'❌',v:Math.round(r.filter(x=>x.s1==='Rejected'||x.s2==='Rejected').length/(r.length||1)*100)+'%',l:'Rejection Rate'}]);
+  s+=hcard(298,288,700,262,'Position Breakdown',(w,h)=>`<div class="tw">${VBar({vid:'rpb',w:w-12,rowH:15.5,rows:F({vid:'rpb'}),by:'pos',catW:200,catSize:8,labSize:8,inLabels:true,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.75,catTrunc:36,series:[{color:'#4A6C8C',calc:rs=>rs.length}]})}</div>`,{tfs:11});
+  s+=hcard(118,568,1036,406,'Recruitment Update Table',VTable({vid:'rut',rows:F({vid:'rut'}),fs:11.5,defSort:{i:0,d:1},cf:x=>[['pos',x.pos]],cols:[{t:'Candidate',w:'15%',v:x=>x.name},{t:'Month',w:'7%',v:x=>x.month,s:x=>x.mi},{t:'Position',w:'25%',v:x=>x.pos},{t:'1st Panel',w:'11%',v:x=>x.p1},{t:'1st Status',w:'13%',v:x=>x.s1},{t:'2nd Panel',w:'11%',v:x=>x.p2},{t:'2nd Status',w:'18%',v:x=>x.s2}]}),{tfs:13,pad:6});
+  return s}});
+ /* ---- Attrition ---- */
+ const R3=rng(808);const LV=people(R3,21).map(p=>{const d=pick(R3,DEPTS);const tm=pick(R3,[2,3,4,5,5,6,7,8,9,10,11]);const ld=iso(2026,irand(R3,1,10),irand(R3,1,28));
+   return{kind:'leaver',name:p.name,gender:p.gender,dept:d[0],vert:d[1].replace('Innovation','Tech'),last:ld,lm:ld.slice(0,7),type:R3()<0.48?'Voluntary':'Involuntary - Performance',ten:tm,tband:R3()<0.1?'(Blank)':tm<3?'<3 Months':tm<6?'3–6 Months':'6–12 Months'}});
+ const JN=[];const mList=[];for(let y=2025,m=3;!(y===2026&&m===11);m++){if(m>12){m=1;y++}mList.push(`${y}-${String(m).padStart(2,'0')}`)}
+ mList.forEach(m=>{const n=irand(R3,0,11);for(let i=0;i<n;i++){const d=pick(R3,DEPTS);JN.push({kind:'joiner',name:'',gender:R3()<0.5?'Male':'Female',dept:d[0],vert:d[1].replace('Innovation','Tech'),lm:m,last:''})}});
+ LV.forEach(l=>{if(l.lm<'2025-03')l.lm='2026-01'});
+ const AT=[...LV,...JN];
+ pages.push({...HRBASE,id:'hr-attrition',name:'Labour Turnover & Attrition',data:()=>AT,slicers:hrS([['dept','Department',491,115],['vert','Business Vertical',642,115],['gender','Gender',797,112],['lm','Last Working Day',932,174,{opts:()=>uniq(LV,'lm').sort().map(m=>[m,mlab(m)]),test:(r,v)=>r.kind!=='leaver'||r.lm===v}]]).map(x=>x.t==='clear'?{...x,x:1120,w:104}:x),render(){
+  const r=F({where:x=>x.kind==='leaver'});let s=hrHeader('Labour','Turnover &amp; Attrition',{tx:120});
+  s+=tiles([{x:52,y:130,w:175,h:115,bg:'#E5403A',icon:'🚪',v:r.length,l:'Total Leavers'},{x:302,y:126,w:175,h:115,bg:'#4F6B82',icon:'📉',v:(r.length/112*100).toFixed(2)+'%',l:'Attrition Rate'},{x:551,y:128,w:175,h:115,bg:'#E08A45',icon:'⏱️',v:r.length?(sum(r,x=>x.ten)/r.length).toFixed(1):'0',l:'Avg Tenure at Exit (mths)'},{x:801,y:128,w:175,h:115,bg:'#A56FA4',icon:'🔄',v:r.filter(x=>x.type==='Voluntary').length,l:'Voluntary'},{x:1050,y:124,w:175,h:115,bg:'#559FD3',icon:'⚠️',v:r.filter(x=>x.type!=='Voluntary').length,l:'Involuntary'}]);
+  const L=w=>F({vid:w,where:x=>x.kind==='leaver'});
+  s+=hcard(53,288,349,246,'Resignation type',(w,h)=>VPie({vid:'aty',w,h,rows:L('aty'),by:'type',keys:['Involuntary - Performance','Voluntary'],colors:['#E5403A','#1D4E6B'],donut:0.6,calc:rs=>rs.length,labels:false}),{tfs:11});
+  s+=hcard(456,288,366,246,'Service Period at Exit',(w,h)=>VBar({vid:'asp',w,h,rows:L('asp'),by:'tband',cats:['(Blank)','<3 Months','3–6 Months','6–12 Months'],catW:76,catSize:8,legend:false,tickFmt:v=>v,inLabels:true,labelFmt:v=>v,fill:0.8,series:[{colors:['#4F6B82','#E5403A','#E67E22','#1ABC9C'],calc:rs=>rs.length}]}),{tfs:11});
+  s+=hcard(876,288,348,246,'Attrition by Vertical',(w,h)=>VCol({vid:'avt',w,h,rows:L('avt'),by:'vert',cats:['Health','Shared Services','Talent','Tech'],legend:false,inLabels:true,labSize:9,fill:0.82,barMax:60,catSize:8,tickFmt:v=>v,labelFmt:v=>v,axisTitle:'Vertical',bottom:34,series:[{colors:['#48C9B0','#C0704A','#4A6C8C','#6FA5B5'],calc:rs=>rs.length}]}),{tfs:11});
+  s+=hcard(456,544,768,232,'Joiners vs Leavers Trend Analysis',(w,h)=>{const rr=F({vid:'ajl'});const ms=mList;const jv=ms.map(m=>rr.filter(x=>x.kind==='joiner'&&x.lm===m).length),lv=ms.map(m=>rr.filter(x=>x.kind==='leaver'&&x.lm===m).length);
+    return colChart({w,h:h-14,cats:ms.map(m=>{const [y,mm]=m.split('-');return MONTHS[+mm-1]+' '+y}),wrap:4,bottom:36,legend:false,labSize:8,catSize:8,fill:0.7,tickFmt:v=>v,labelFmt:v=>v,inLabels:false,series:[{name:'Monthly Joiners',color:'#1ABC9C',values:jv},{name:'Monthly Leavers',color:'#E5403A',values:lv}],
+      line:{values:jv.map((v,i)=>v-lv[i]),color:'#1D4E6B',dots:true,axis:false,min:Math.min(-6,...jv.map((v,i)=>v-lv[i])),max:Math.max(13,...jv),step:5,fmt:v=>v,lw:700},attr:(i,j)=>markAttr('ajl',[['lm',ms[i]],['kind',j?'leaver':'joiner']])})+`<div class="legc" style="font-size:8px"><i style="background:#1ABC9C"></i>Monthly Joiners <i style="background:#E5403A"></i>Monthly Leavers <i style="background:#1D4E6B"></i>Net Headcount Change</div>`},{tfs:11,pad:8});
+  s+=hcard(53,568,349,210,'Leavers by Department',(w,h)=>VBar({vid:'ald',w,h,rows:L('ald'),by:'dept',catW:120,catSize:8,labSize:8,legend:false,sortDesc:true,top:8,tickFmt:v=>v,labelFmt:v=>v,fill:0.7,series:[{color:'#4A6C8C',calc:rs=>rs.length}]}),{tfs:11});
+  s+=hcard(35,796,1156,190,'Leaver Details',VTable({vid:'alt',rows:L('alt'),fs:10.5,defSort:{i:4,d:-1},cf:x=>[['name',x.name]],cols:[{t:'Staff Name',w:'18%',v:x=>x.name},{t:'Department',w:'20%',v:x=>x.dept},{t:'Vertical',w:'12%',v:x=>x.vert},{t:'Gender',w:'9%',v:x=>x.gender},{t:'Last Working Day',w:'13%',v:x=>usd(x.last),s:x=>x.last},{t:'Resignation Type',w:'17%',v:x=>x.type},{t:'Tenure (mths)',w:'11%',a:'r',v:x=>x.ten,s:x=>x.ten}]}),{tfs:12,pad:6});
+  return s}});
+ /* ---- Leave ---- */
+ const R4=rng(909);const act0=E.filter(x=>x.status==='Active');const LTYPES=['First Half Day','Full','Full & Half Day','Half Day','Second Half Day'];
+ const LR=[];for(let i=0;i<280;i++){const e=pick(R4,act0);const m=irand(R4,4,11);const st=iso(2026,m,irand(R4,1,m===11?12:28));const t=pick(R4,['Full','Full','Full','Full','Full','First Half Day','Second Half Day','Half Day','Full & Half Day']);const days=t==='Full'?irand(R4,1,3):t==='Full & Half Day'?1.5:0.5;
+   LR.push({sid:e.id,name:e.name,dept:e.dept,vert:e.vert,type:t,start:st,end:addDays(st,Math.max(0,Math.ceil(days)-1)),days,m:st.slice(0,7),status:st>='2026-10-20'||R4()<0.25?'Pending':'Approved',bal:e.bal})}
+ pages.push({...HRBASE,id:'hr-leave',name:'Leave & Attendance',data:()=>LR,slicers:hrS([['dept','Department',421],['vert','Business Vertical',572],['type','Leave Type',736],['m','Date',887,220,{opts:()=>uniq(LR,'m').sort().map(m=>[m,mlab(m)])}]]).map(x=>x.t==='clear'?{...x,x:1120,w:94}:x),render(){
+  const r=F({});let s=hrHeader('Leave','&amp; Attendance',{tx:134});
+  const thisM=r.filter(x=>x.m===TODAY.slice(0,7)).length;const wk0=addDays(TODAY,-((new Date(TODAY).getUTCDay()+6)%7));const thisW=r.filter(x=>x.start>=wk0&&x.start<=addDays(wk0,6)).length;const today=r.filter(x=>x.start<=TODAY&&x.end>=TODAY&&x.status==='Approved');
+  s+=tiles([{x:185,y:127,w:146,h:117,bg:'#1D4E6B',icon:'📅',v:r.length,l:'Total Leave Requests'},{x:360,y:127,w:146,h:117,bg:'#6FA5B5',icon:'📅',v:thisM||'--',l:'Monthly Leave Requests'},{x:535,y:127,w:146,h:117,bg:'#5BA5DB',icon:'📅',v:thisW||'--',l:'Weekly Leave Requests'},{x:710,y:127,w:146,h:117,bg:'#E08A45',icon:'⏳',v:r.filter(x=>x.status==='Pending').length,l:'Pending Requests'},{x:891,y:127,w:146,h:117,bg:'#E8483D',v:today.length,l:'On Leave Today'}]);
+  s+=hcard(362,252,500,92,'Staff on Leave Today',VTable({vid:'lot',rows:today,fs:8,hdr:'#E8483D',hfs:7.5,empty:'',cols:[{t:'Staff Name',w:'21%',v:x=>x.name},{t:'Department',w:'17%',v:x=>x.dept},{t:'Leave Type',w:'15%',v:x=>x.type},{t:'Start Date',w:'14%',v:x=>usd(x.start)},{t:'End Date',w:'13%',v:x=>usd(x.end)},{t:'No. of Days Taken',w:'20%',v:x=>x.days}]}),{tfs:11,pad:6});
+  s+=hcard(53,358,363,246,'Leave Days by Department',(w,h)=>`<div class="tw">${VBar({vid:'ldd',w:w-10,rowH:15.5,rows:F({vid:'ldd'}),by:'dept',catW:86,catSize:7.5,labSize:7.5,inLabels:true,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.72,catTrunc:18,series:[{color:'#4A6C8C',val:x=>x.days}]})}</div>`,{tfs:11});
+  s+=hcard(440,358,363,246,'Leave Count by Month',(w,h)=>VCol({vid:'lcm',w,h,rows:F({vid:'lcm'}),by:'m',catLabel:mlab,legend:false,labSize:9,catSize:8,fill:0.82,barMax:44,tickFmt:v=>v,labelFmt:v=>v,axisTitle:'Month Year',bottom:34,series:[{color:'#4A6C8C',calc:rs=>rs.length}]}),{tfs:11});
+  s+=hcard(816,358,362,246,'Leave Type Breakdown',(w,h)=>VPie({vid:'ltb',w,h,rows:F({vid:'ltb'}),by:'type',keys:LTYPES,colors:['#1D4E6B','#1ABC9C','#2F80C9','#48C9B0','#85C1E9'],donut:0.6,calc:rs=>rs.length,labels:false,legendSide:true,r:84}),{tfs:15});
+  const emp=[...by(F({vid:'lbe'}),'sid')].map(([id,rs])=>({id,name:rs[0].name,dept:rs[0].dept,vert:rs[0].vert,bal:rs[0].bal}));
+  s+=hcard(91,638,1054,360,'Leave Balance - Employee Wise',VTable({vid:'lbe',rows:emp,fs:11,defSort:{i:1,d:1},cf:x=>[['sid',x.id]],cols:[{t:'Staff ID',w:'11%',v:x=>x.id,s:x=>x.id},{t:'Staff Name',w:'24%',v:x=>x.name},{t:'Department',w:'23%',v:x=>x.dept},{t:'Business Vertical',w:'18%',v:x=>x.vert==='Shared Services'?x.vert:'Northwind '+x.vert},{t:'Leave Balance',w:'20%',a:'c',v:x=>x.bal.toFixed(1),s:x=>x.bal,bg:x=>x.bal<4?'#FADBD8':x.bal<8?'#FDEBD0':'#D5F5E3'}]}),{tfs:13,pad:6});
+  return s}});
+ return pages;
+}
+
+/* zoomed card for very large canvases: draw at 1/z then scale svg up */
+function zcard(x,y,w,h,title,inner,o={}){const z=o.z||1.5;return card(x,y,w,h,title,typeof inner==='function'?(iw,ih)=>inner(iw/z,ih/z).replace(/<svg width="([\d.]+)" height="([\d.]+)"/g,(m,a,b)=>`<svg width="${a*z}" height="${b*z}"`):inner,o)}
+const COMPANY_WORDS=['Elastio','Glenmark','One North','Trustline','GiddyUp','Podline','Brightwave','Cobalt Labs','Hexa Group','Nimbus Health','Atlas Recruit','Northgate','Pinecrest','Quantia','Redwood HR','Sable Systems','Tidewater','Upland Media','Vireo','Westbrook','Zenith Care','Kitebridge','Lumen Talent','Mosaic AI','Orchid Analytics','Parallel Ops','Ridgeway','Stellar Staffing','Tandem Works','Verge Digital'];
+
+/* ================= QUO call center ================= */
+function genCalls(){const R=rng(1111);const out=[];const agents=['Kevin Dias','Amaya Perera','Nisha Fernando'];
+  const inds=[['information technology & services',50],['management consulting',12],['marketing & advertising',10],['staffing & recruiting',10],['computer software',8],['financial services',5],['hospital & health care',5]];
+  const roles=[['Business Development',55],['Founder / Co-Founder',15],['HR / Talent',12],['Operations',10],['C-Suite',8]];
+  const outs=[['Voicemail / No Live Contact',700],['Not Answered',150],['Not Interested',38],['Answered - No Clear Outcome',35],['Reached Receptionist',6],['Busy - No Callback Requested',3],['International - Not Applicable',2],['Meeting Interest',1.2],['Wrong Number',1.5]];
+  const states=[['California',33],['New York',9.5],['Texas',5.3],['Massachusetts',4.5],['New Jersey',3.8],['Washington',3.4],['Florida',3],['Illinois',2.8],['Maryland',2.5],['Virginia',2.1],['Georgia',1.9],['Colorado',1.6],['Ontario',1.5],['Pennsylvania',1.4],['Ohio',1.2]];
+  const fus=[['Email + LinkedIn',92],['LinkedIn Only',3],['No Follow-Up',3],['Email Only',2]];
+  const W=a=>{const t=a.reduce((x,y)=>x+y[1],0);let r=R()*t;for(const [k,w] of a){r-=w;if(r<=0)return k}return a[0][0]};
+  for(let dt='2026-05-01';dt<='2026-09-30';dt=addDays(dt,1)){const wd=new Date(dt+'T00:00:00Z').getUTCDay();if(!wd||wd===6)continue;const n=R()<0.06?irand(R,0,6):irand(R,8,40);
+    for(let i=0;i<n;i++){const o=W(outs);const ans=!['Voicemail / No Live Contact','Not Answered','Busy - No Callback Requested'].includes(o);const h=irand(R,18,22),mi=irand(R,0,59);
+      out.push({d:dt,m:dt.slice(0,7),ts:`${dt} ${h}:${mi}`,dtl:`${usd(dt)} ${h>12?h-12:h}:${String(mi).padStart(2,'0')}:${String(irand(R,0,59)).padStart(2,'0')} PM`,agent:pick(R,agents),company:pick(R,COMPANY_WORDS),industry:W(inds),role:W(roles),outcome:o,ans,state:W(states),fu:ans&&R()<0.2?'No Follow-Up':W(fus),followed:!ans&&R()<0.68,remarks:o.startsWith('Voicemail')?'No answer':o==='Reached Receptionist'?'spoke to the receptionist':o==='Meeting Interest'?'Interested, sending calendar link':o==='Not Interested'?'Not hiring this quarter':'Left details'})}}
+  return out}
+function quoPages(){
+ const data=genCalls();
+ return [{grp:'Talent Operations',id:'quo',name:'Call Center Analytics',W:2000,H:1345,bg:'#E9ECEE',data:()=>data,defaults:{d:['2026-05-01','2026-09-30']},
+  slicers:[{k:'agent',t:'drop',label:'Agent Name',x:733,y:22,w:265,h:92,st:'quo'},{k:'industry',t:'drop',label:'Industry',x:1030,y:22,w:268,h:92,st:'quo'},{k:'d',t:'date',x:1320,y:26,w:400,h:84,st:'quo'}],render(){
+  const r=F({});let s=`<div class="banner" style="left:10px;top:15px;width:1990px;height:102px;border-radius:14px"></div><svg class="abs" style="left:32px;top:30px" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">${MARK(22,22,20)}</svg><div class="ptitle" style="left:137px;top:40px;font-size:37px"><span>Talent Call Center</span> Analytics</div>`+slicers();
+  s+=`<div class="abs" style="left:32px;top:118px;font-size:17px;font-weight:700;color:#14303F">Last refreshed: 11/5/2026 8:36:16 PM IST</div>`;
+  const ans=r.filter(x=>x.ans).length,days=uniq(r,'d').length,mtg=r.filter(x=>x.outcome==='Meeting Interest').length;
+  s+=`<div class="abs" style="left:10px;top:148px;width:1990px;height:170px;background:#F4F5F6"></div>`;
+  s+=stats([{x:40,v:num(r.length),l:'Total Calls',b:'#1D4E6B',c:'#1D4E6B'},{x:365,v:num(ans),l:'Answered Calls',b:'#1ABC9C',c:'#16967D'},{x:690,v:pct(r.length?ans/r.length:0,1),l:'Answer Rate',b:'#2F80C9',c:'#2F80C9'},{x:1015,v:mtg,l:'Meetings Interested',b:'#5E9A2B',c:'#4E7A1E'},{x:1340,v:num(r.filter(x=>x.followed).length),l:'Unanswered Followed Up',b:'#E08A35',c:'#C0702A'},{x:1665,v:days?(r.length/days).toFixed(1):'0',l:'Avg Calls per Working Day',b:'#7A4F7E',c:'#7A4F7E'}].map(t=>({...t,y:172,w:300,h:122})),{fs:48,lfs:18});
+  const dz={z:1.75,tfs:22,sfs:17};
+  s+=zcard(18,343,692,322,'Call Activity Over Time',(w,h)=>{const rr=F({vid:'qca'});const ds=uniq(rr,'d').sort();const ticks=ds.map((d,i)=>[i,d]).filter(([i,d])=>d.endsWith('-01')||i===0).filter(([i,d])=>d.slice(5,7)==='08'||d.slice(5,7)==='09'||d.slice(5,7)==='06'||d.slice(5,7)==='07').map(([i,d])=>[i,mlab(d.slice(0,7))]);
+    return lineChart({w,h,cats:ds,edge:true,straight:true,xTicks:ticks,legSize:12,tickFmt:v=>v,series:[{name:'Total Calls',color:'#1D4E6B',values:ds.map(d=>rr.filter(x=>x.d===d).length),dots:2.6,sw:1.8},{name:'Answered Calls',color:'#1ABC9C',values:ds.map(d=>rr.filter(x=>x.d===d&&x.ans).length),dots:2.6,sw:1.8}],attr:i=>markAttr('qca',[['d',ds[i]]])})},dz);
+  const mi=x=>x.outcome==='Meeting Interest';
+  s+=zcard(744,345,390,318,'Success Rate by Industry',(w,h)=>VCol({vid:'qsi',w,h,rows:F({vid:'qsi',where:mi}),by:'industry',legend:false,fill:0.4,barMax:50,tickFmt:v=>v.toFixed(1),labelFmt:v=>v,wrap:14,bottom:40,catSize:8,series:[{color:'#4A6C8C',calc:rs=>rs.length}]}),{...dz,sub:'Meeting Interest Count by Industry'});
+  s+=zcard(1163,347,407,316,'Follow-Up Status',(w,h)=>VPie({vid:'qfu',w,h,rows:F({vid:'qfu'}),by:'fu',keys:['Email + LinkedIn','LinkedIn Only','No Follow-Up','Email Only'],nameFn:k=>trunc(k,11),colors:['#1D4E6B','#1ABC9C','#2F80C9','#48C9B0'],donut:0.5,calc:rs=>rs.length,labels:false,legSize:9}),dz);
+  s+=zcard(1600,343,353,320,'Unanswered - Followed Up',(w,h)=>{const rr=F({vid:'quf'});const un=rr.filter(x=>!x.ans);return hbar({w,h,cats:['Total Calls','Unanswered','Followed Up'],catW:62,catLeft:0,catSize:9,funnel:true,axis:false,legend:false,right:4,labelFmt:v=>v,labSize:9,series:[{colors:['#4A6C8C','#4A6C8C','#4A6C8C'],values:[rr.length,un.length,un.filter(x=>x.followed).length]}],attr:(i)=>i===1?markAttr('quf',[['ans','false']]):i===2?markAttr('quf',[['followed','true']]):''})},dz);
+  s+=zcard(30,684,584,354,'Call Outcome',(w,h)=>VBar({vid:'qco',w,h,rows:F({vid:'qco'}),by:'outcome',catW:88,catSize:8,catTrunc:18,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.7,series:[{colors:['#AFAFAF','#AFAFAF','#4A6C8C','#4A6C8C','#4A6C8C','#4A6C8C','#4A6C8C','#4A6C8C','#4A6C8C'],calc:rs=>rs.length}]}),dz);
+  s+=zcard(669,684,515,354,'Success Rate by Position',(w,h)=>VCol({vid:'qsp',w,h,rows:F({vid:'qsp',where:mi}),by:'role',legend:false,fill:0.35,barMax:56,tickFmt:v=>v.toFixed(1),labelFmt:v=>v,wrap:12,bottom:40,catSize:8,series:[{color:'#4A6C8C',calc:rs=>rs.length}]}),{...dz,sub:'Meeting Interest Count by Role'});
+  s+=zcard(1238,684,715,354,'Calls by State (US/Canada)',(w,h)=>`<div class="tw">${VBar({vid:'qst',w:w-8,rowH:13.5,rows:F({vid:'qst'}),by:'state',catW:84,catSize:8,labSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.72,series:[{color:'#4A6C8C',calc:rs=>rs.length}]})}</div>`,dz);
+  s+=card(37,1055,1953,268,'Overview',VTable({vid:'qov',rows:F({vid:'qov'}),limit:400,fs:20,hfs:19,rowPad:5,defSort:{i:3,d:1},cf:x=>[['company',x.company]],cols:[{t:'Date &amp; Time',w:'9.5%',v:x=>trunc(x.dtl,15),s:x=>x.ts},{t:'Company',w:'13%',v:x=>x.company},{t:'Industry',w:'23%',v:x=>x.industry},{t:'RoleGroup',w:'15.5%',v:x=>x.role},{t:'Call Outcome',w:'20%',v:x=>x.outcome},{t:'TrackerRemarks',w:'19%',v:x=>x.remarks}]}),{tfs:20});
+  return s}}];
+}
+
+/* ================= SOFTWARE COST ================= */
+const SW_COMP=['Northwind Tech','Northwind Talent','Northwind Group','Northwind Health','Northwind Innovation','Unassigned','Unknown'];
+function genSW(){const R=rng(1212),out=[];
+  const V={'Northwind Tech':['CodeForge','Pixelboard','Stackwell','Promptly AI','Querybase','Testgrid','Trackdesk','Qualia Lint','Neural Labs','Teamspace','Flowkit','Edge Shield','Mailpost'],'Northwind Talent':['Northwind Tech','Dialtone','Creative Suite','CloudDrive One','Motionly'],'Northwind Group':['OfficeCloud','Deploy Cloud','Ledgerly','Rankwise','Boardly','Neural Labs','FieldOps','Template Hub','Notetaker AI','Promptly AI'],'Northwind Health':['Neural Labs','Rankwise','Promptly AI','Abacus AI'],'Northwind Innovation':['Neural Labs','Basecamp Pro','Pixelboard','CodeForge','Codewise','Creative Suite','Promptly AI','DomainDesk','DeepQuery'],'Unassigned':['Deploy Cloud','Neural Labs','Promptly AI','DataPulse','Creative Suite',''],'Unknown':['Socially','Neural Labs','Codewise','Pixelboard','Searchly','']};
+  const scale={'Northwind Tech':2000,'Northwind Talent':140,'Northwind Group':3000,'Northwind Health':80,'Northwind Innovation':800,'Unassigned':150,'Unknown':100};
+  SW_COMP.forEach(c=>{const vs=V[c];const range=c==='Northwind Talent'?['2026-06-26','2026-08-25']:c==='Unassigned'?['2026-05-06','2026-06-26']:c==='Unknown'?['2026-06-22','2026-08-28']:['2026-05-02','2026-09-30'];
+    vs.forEach((v,vi)=>{const w=Math.pow(0.62,vi);const n=irand(R,2,7);for(let i=0;i<n;i++){const d=addDays(range[0],irand(R,0,dayDiff(range[0],range[1])));
+      let amt=Math.round(scale[c]*w*between(R,0.15,0.6)*100)/100;const refund=R()<0.05;if(refund)amt=-Math.round(amt*between(R,0.1,0.5)*100)/100;
+      const direct=(c==='Northwind Innovation'&&vi<2)||(c==='Unassigned'&&vi===0&&i===0)||(c==='Northwind Tech'&&vi===4&&i===0);
+      const mo=MONTHS[+d.slice(5,7)-1];
+      out.push({comp:c,d,m:d.slice(0,7),mon:['January','February','March','April','May','June','July','August','September','October'][+d.slice(5,7)-1],name:v||'(Blank)',cat:direct?'Direct Cost - Software Purchases':'Software Maintenance',desc:(refund?'Software Maintenance/Refund/':direct?'Direct Cost-Software Purchases/':'Software Maintenance/')+(v||'Card charge')+` ${mo} 2026`,inv:R()<0.3?'Yes':'No',amt})}})});
+  return out}
+function swPages(){
+ const data=genSW();const sets=[['sw-all','All Companies',null],...SW_COMP.map(c=>['sw-'+c.toLowerCase().replace(/\s+/g,'-'),c,c])];
+ return sets.map(([id,name,comp])=>{const rows=comp?data.filter(r=>r.comp===comp):data;const ds=uniq(rows,'d').sort();
+  return {grp:'IT Software Cost',id,name,W:1021,H:708,bg:'#E6E6E6',data:()=>rows,defaults:{d:[ds[0],ds[ds.length-1]]},
+   slicers:[{k:'mon',t:'drop',label:'Month',x:548,y:31,w:105,h:46,st:'slate',opts:()=>['May','June','July','August','September'].filter(m=>rows.some(r=>r.mon===m))},{k:'name',t:'drop',label:'Name',x:678,y:31,w:98,h:46,st:'slate'},{k:'d',t:'date',label:'Transaction date',x:818,y:31,w:174,h:46,st:'slate'}],render(){
+   const r=F({});let s=`<div class="banner" style="left:2px;top:14px;width:1013px;height:82px;border-radius:12px"></div><svg class="abs" style="left:24px;top:28px" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">${MARK(18,18,17)}</svg><div class="ptitle" style="left:74px;top:30px;font-size:23px;color:#2EC4A0">${esc(name)} - Software Cost</div><div class="abs" style="left:74px;top:60px;font-size:9px;color:#fff">Credit Card Balance -  IT Software Cost</div>`+slicers();
+   const tot=sum(r),sm=sum(r.filter(x=>x.cat==='Software Maintenance'&&x.amt>0)),dc=sum(r.filter(x=>x.cat!=='Software Maintenance'&&x.amt>0)),rf=sum(r.filter(x=>x.amt<0));
+   const z=v=>Math.abs(v)<0.005?'0':money(v,2);
+   s+=stats([{x:137,v:money(tot,2),l:'Total Spend',b:'#17375E',c:'#17375E'},{x:311,v:z(sm),l:'Software Maintenance',b:'#1EBF95',c:'#1EBF95'},{x:485,v:z(dc),l:'Direct Cost',b:'#4A9AD6',c:'#4A9AD6'},{x:659,v:z(rf),l:'Refunds',b:'#C0704A',c:'#C0704A'}].map(t=>({...t,y:111,w:150,h:62})),{fs:24,lfs:10});
+   s+=card(0,183,408,245,'Top Vendors',(w,h)=>VCol({vid:'stv',w,h,rows:F({vid:'stv'}),by:'name',sortDesc:true,top:comp?12:22,legend:false,fill:0.75,barMax:44,labSize:8,catSize:7,catTrunc:13,rot:true,dash:true,axisTitle:'Name',bottom:60,labelFmt:v=>Math.abs(v)>=100?money(v):money(v,2).replace(/\.00$/,''),series:[{color:'#4A6C8C'}]}),{sub:'By total charge, USD',tfs:10,sfs:8,pad:7});
+   const mcol={'2026-09':'#1D4E6B','2026-08':'#1ABC9C','2026-07':'#2F80C9','2026-06':'#48C9B0','2026-05':'#85C1E9'};const mk=uniq(F({vid:'smc'}),'m').sort().reverse();
+   s+=card(420,183,258,245,'Monthly Spend Comparison',(w,h)=>VPie({vid:'smc',w,h,rows:F({vid:'smc'}),by:'m',keys:mk,names:mk.map(m=>['January','February','March','April','May','June','July','August','September'][+m.slice(5)-1]),colors:mk.map(m=>mcol[m]),donut:0.55,labelFmt:v=>money(v,2),labSize:8,legSize:9.5,r:58}),{tfs:10,pad:7});
+   s+=card(689,183,326,245,'Daily Spend Trend',(w,h)=>{const rr=F({vid:'sdt'});const dd=uniq(rr,'d').sort();const ticks=dd.map((d,i)=>[i,d]).filter(([i,d],k,a)=>k===0||a[k-1][1].slice(0,7)!==d.slice(0,7)).map(([i,d])=>[i,mlab(d.slice(0,7))]);
+     return lineChart({w,h,cats:dd,edge:true,straight:true,xTicks:ticks,legend:false,dash:true,axisTitle:'Transaction date',bottom:30,series:[{name:'Spend',color:'#1D4E6B',values:dd.map(d=>sum(rr.filter(x=>x.d===d))),area:true,sw:1.6}],attr:i=>markAttr('sdt',[['d',dd[i]]])})},{sub:'Charges posted per day',tfs:10,sfs:8,pad:7});
+   s+=card(0,440,244,245,'Invoice Availability',(w,h)=>VPie({vid:'sia',w,h,rows:F({vid:'sia'}),by:'inv',keys:['Yes','No'],colors:['#1D4E6B','#1ABC9C'],donut:0.58,labelFmt:v=>money(v,2),labSize:7.5,legSize:10,r:58}),{sub:'Share of spend with a supporting invoice on file',tfs:10,sfs:8,pad:7});
+   s+=card(258,440,757,245,'Transaction Details',VTable({vid:'std',rows:F({vid:'std'}),fs:8.5,hfs:8,defSort:{i:0,d:1},cf:x=>[['name',x.name]],cols:[{t:'Date',w:'9%',v:x=>dmy(x.d),s:x=>x.d},{t:'Name',w:'10%',v:x=>trunc(x.name,14)},{t:'Category',w:'16%',v:x=>x.cat},{t:'Description',w:'44%',v:x=>x.desc},{t:'Invoice Available',w:'12%',v:x=>x.inv},{t:'Amount',w:'9%',a:'r',v:x=>money(x.amt,Math.abs(x.amt)%1?2:0),s:x=>x.amt}]}),{tfs:10,pad:7});
+   return s}}});
+}
+
+/* ================= WELCOME PACK ================= */
+function genWelcome(){const R=rng(1313);const ppl=people(R,109);const verts=['Talent','Talent','Shared Services','Shared Services','Health','Tech','Tech','Innovation'];const sizes=['XS','S','M','M','L','L','XL','XL','XXL','3XL',''];
+  return ppl.map((p,i)=>{const b=i<50?'Batch 01':i<75?'Batch 02':'Batch 03';const issued=b!=='Batch 03'||R()<0.55;return{name:p.name,vert:pick(R,verts),batch:b,size:pick(R,sizes),issued:issued?'Yes':'No'}})}
+function welcomePages(){const data=genWelcome();
+ return [{grp:'People (HR)',id:'welcome',name:'Welcome Pack Tracker',W:875,H:671,bg:'#E6E6E6',data:()=>data,defaults:{},
+  slicers:[{k:'vert',t:'drop',label:'Vertical',x:480,y:30,w:98,h:46,st:'slate'},{k:'batch',t:'drop',label:'Batch',x:606,y:30,w:105,h:46,st:'slate'},{k:'size',t:'drop',label:'T-Shirt Sizes',x:737,y:30,w:103,h:46,st:'slate',opts:['XS','S','M','L','XL','XXL','3XL']},{k:'q',t:'search',f:'name',x:715,y:442,w:100,h:28,st:'bare'}],render(){
+  const r=F({});const iss=r.filter(x=>x.issued==='Yes').length;let s=`<div class="banner" style="left:8px;top:14px;width:860px;height:80px;border-radius:12px"></div><svg class="abs" style="left:22px;top:24px" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">${MARK(13,13,12)}</svg><div class="ptitle" style="left:70px;top:28px;font-size:22px"><span>Welcome Pack</span> Tracker</div>`+slicers();
+  s+=stats([{x:68,v:r.length,l:'Total Ordered',b:'#17375E',c:'#17375E'},{x:220,v:iss,l:'Total Issued',b:'#1EBF95',c:'#1EBF95'},{x:373,v:r.length-iss,l:'Remaining Welcome Packs',b:'transparent',c:'#4A4A4A'},{x:525,v:r.filter(x=>x.issued==='No'&&x.size).length,l:'Remaining T-Shirts',b:'#1EBF95',c:'#1EBF95'},{x:677,v:pct(r.length?iss/r.length:0,1),l:'% Complete Overall',b:'#C0704A',c:'#C0704A'}].map(t=>({...t,y:122,w:126,h:62})),{fs:22,lfs:9.5});
+  const bs=[...by(F({vid:'wbs'}),'batch')].map(([b,rs])=>({b,o:rs.length,i:rs.filter(x=>x.issued==='Yes').length})).sort((a,b)=>a.b.localeCompare(b.b));
+  s+=card(36,218,380,196,'Batch Status',VTable({vid:'wbs',rows:bs,fs:10,cf:x=>[['batch',x.b]],cols:[{t:'Batch',w:'22%',v:x=>x.b},{t:'Ordered',w:'18%',a:'r',v:x=>x.o,s:x=>x.o},{t:'Issued',w:'18%',a:'r',v:x=>x.i,s:x=>x.i},{t:'Batch Fully Issued?',w:'42%',v:x=>x.o===x.i?'Yes':'No',bg:x=>x.o===x.i?'#B6EADB':'#FBD3C2',fg:x=>x.o===x.i?'#1E5E4A':'#C0392B'}]}),{tfs:10,pad:7});
+  s+=card(456,218,380,196,'Issued by Vertical (Batch 03)',(w,h)=>VBar({vid:'wiv',w,h,rows:F({vid:'wiv',where:x=>x.batch==='Batch 03'&&x.issued==='Yes'}),by:'vert',catW:66,catSize:8,labSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.75,series:[{color:'#4A6C8C',calc:rs=>rs.length}]}),{tfs:10,pad:7});
+  s+=card(36,440,380,196,'Remaining T-Shirts by Size',(w,h)=>VBar({vid:'wrs',w,h,rows:F({vid:'wrs',where:x=>x.issued==='No'}),by:'size',cats:['3XL','XXL','XL','L','M','S','XS'],catW:46,catSize:8,labSize:8,legend:false,tickFmt:v=>v,labelFmt:v=>v,fill:0.7,series:[{color:'#3A9682',calc:rs=>rs.length}]}),{tfs:10,pad:7});
+  s+=card(456,440,380,196,'Employee Lookup - Batch 03',VTable({vid:'wel',rows:F({vid:'wel',where:x=>x.batch==='Batch 03'}),fs:9.5,defSort:{i:3,d:1},cf:x=>[['vert',x.vert]],cols:[{t:'Name',w:'38%',v:x=>x.name},{t:'Vertical',w:'26%',v:x=>x.vert},{t:'T-Shirt Size',w:'19%',v:x=>x.size},{t:'Issued?',w:'17%',v:x=>x.issued,bg:x=>x.issued==='Yes'?'#B6EADB':'#FBD3C2',fg:x=>x.issued==='Yes'?'#1E5E4A':'#C0392B'}]}),{tfs:10,pad:7,st:'padding-top:8px'});
+  return s}}];
+}
+
+/* ================= DEVICES ================= */
+function genDevices(){const R=rng(1414);const orgs=[['Northwind Group',33],['Northwind Tech',29],['Northwind Talent',17],['Northwind Health',16],['Northwind Innovation',6]];const ppl=people(R,95);
+  const depts=['Software','Helixa Labs','Lumora','IT Dpt','HR Dpt','General','Main Office','Finance Dpt','Marketing Dpt','Product','Admin Dpt','PMO'];
+  const types=[['Laptop',81],['Mobile Phone',11],['Headset',3],['Tablet',3],['Monitor',1],['Mouse',1],['Storage',1]];
+  const specs=['Asus Vivobook Go 15 i3 8GB RAM 512GB SSD','Asus Vivobook Go 15 Ryzen 5 8GB RAM 512GB SSD','Lenovo IdeaPad 3 i5 16GB RAM 512GB SSD','Lenovo IdeaPad 5 Ryzen 7 16GB RAM 1TB SSD','Dell Inspiron 15 i5 16GB RAM 512GB SSD','HP 250 G9 i3 8GB RAM 256GB SSD','MacBook Air M2 8GB 256GB','MacBook Air M3 16GB 512GB','MSI Modern 15 i7 16GB RAM 512GB SSD'];
+  const out=[];let k=0;const seq={};
+  orgs.forEach(([o,n])=>{for(let i=0;i<n;i++){let t='Laptop';const rr=R()*101;let acc=0;for(const [tt,w] of types){acc+=w;if(rr<=acc){t=tt;break}}
+    const yr=pick(R,[2024,2025,2025,2025,2026]);const code={Laptop:'LAP',['Mobile Phone']:'MOB',Headset:'HDS',Tablet:'TAB',Monitor:'MON',Mouse:'MOU',Storage:'HDD'}[t];const pre=o==='Northwind Health'?'NH':o==='Northwind Group'?'NWG':'NW'+o.split(' ')[1][0];
+    const key=pre+code+yr;seq[key]=(seq[key]||0)+1;const avail=R()<0.08;const p=ppl[k++%ppl.length];const sp=t==='Laptop'?pick(R,specs):'';
+    out.push({id:`${pre}-IT-${code}-${yr}-${String(seq[key]).padStart(4,'0')}`,type:t,name:avail?'Unassigned':`${pick(R,['IT','HR','TA','LEGAL','FIN','DEV','OPS'])}-${p.name.split(' ')[0].toUpperCase()}`,org:o,date:iso(yr,irand(R,1,12),irand(R,1,28)),yr:String(yr),amt:t==='Laptop'?Math.round(between(R,120,460))*1000:Math.round(between(R,8,90))*500,user:avail?'':p.name,prev:R()<0.25?'Previous User - '+pick(R,ppl).name:'',specs:sp,dept:pick(R,depts),os:t==='Laptop'?(sp.startsWith('MacBook')?'Mac':'Windows'):'',status:avail?'Available':'Assigned'})}});
+  return out}
+function devicePages(){const data=genDevices();
+ return [{grp:'IT Operations',id:'devices',name:'Device Management',W:1313,H:802,bg:'#E6E6E6',data:()=>data,defaults:{},
+  slicers:[{k:'yr',t:'drop',label:'Purchase Year',x:776,y:26,w:100,h:46,st:'slate'},{k:'org',t:'drop',label:'Organization',x:893,y:26,w:86,h:46,st:'slate'},{k:'specs',t:'drop',label:'Laptop Specs',x:996,y:26,w:141,h:46,st:'slate'},{k:'status',t:'drop',label:'Asset Status',x:1162,y:26,w:86,h:46,st:'slate'},
+   {k:'qa',t:'search',f:'id',label:'Asset ID',x:436,y:487,w:126,h:46,st:'box'},{k:'qu',t:'search',f:'user',label:'Assigned User',x:578,y:487,w:128,h:46,st:'box'},{k:'qp',t:'search',f:'prev',label:'Previous User Note',x:731,y:487,w:128,h:46,st:'box'}],render(){
+  const r=F({});let s=`<div class="banner" style="left:8px;top:14px;width:1300px;height:80px;border-radius:12px"></div><svg class="abs" style="left:22px;top:24px" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">${MARK(13,13,12)}</svg><div class="ptitle" style="left:106px;top:28px;font-size:26px"><span>Device Management</span> Dashboard</div>`+slicers();
+  s+=stats([{x:147,v:r.length,l:'Total Devices',b:'#17375E',c:'#17375E'},{x:355,v:r.filter(x=>x.os==='Windows').length,l:'Windows',b:'#1EBF95',c:'#1EBF95'},{x:563,v:r.filter(x=>x.os==='Mac').length,l:'Mac',b:'#85B9E0',c:'#85B9E0'},{x:770,v:r.filter(x=>x.type==='Laptop'&&x.status==='Available').length,l:'Available Laptops',b:'#1EBF95',c:'#1EBF95'},{x:978,v:r.filter(x=>x.type==='Mobile Phone'&&x.status==='Available').length,l:'Available Mobile Phones',b:'transparent',c:'#1EBF95'}].map(t=>({...t,y:110,w:185,h:86})),{fs:26,lfs:11});
+  s+=card(49,220,370,240,'Department-Wise Device Count',(w,h)=>`<div class="tw">${VBar({vid:'ddw',w:w-10,rowH:15.2,rows:F({vid:'ddw'}),by:'dept',catW:80,catSize:8,labSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.72,series:[{color:'#4A6C8C',calc:rs=>rs.length}]})}</div>`,{tfs:11,tc:true,pad:7});
+  s+=card(466,220,370,240,'Organization-Wise Device Count',(w,h)=>VBar({vid:'dow',w,h,rows:F({vid:'dow'}),by:'org',catW:100,catSize:8,labSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.75,series:[{color:'#178F78',calc:rs=>rs.length}]}),{tfs:11,tc:true,pad:7});
+  s+=card(884,220,370,240,'Device Type Breakdown',(w,h)=>VBar({vid:'dtb',w,h,rows:F({vid:'dtb'}),by:'type',catW:76,catSize:8,labSize:8,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,fill:0.72,series:[{colors:['#C0704A','#0F5C4E','#5E3B5A','#4A6C8C','#4A6C8C','#4A6C8C','#4A6C8C'],calc:rs=>rs.length}]}),{tfs:11,tc:true,pad:7});
+  s+=card(49,534,1208,238,'',VTable({vid:'ddt',rows:F({vid:'ddt'}),fs:9,hfs:8.5,defSort:{i:3,d:1},cf:x=>[['id',x.id]],cols:[{t:'Device Id',w:'12.5%',v:x=>x.id},{t:'Type',w:'4.5%',v:x=>x.type},{t:'Name',w:'11%',v:x=>x.name},{t:'OrganizationName',w:'10%',v:x=>x.org},{t:'Purchase Date',w:'6.5%',v:x=>usd(x.date),s:x=>x.date},{t:'Purchase Amount',w:'7.5%',a:'r',v:x=>num(x.amt,2),s:x=>x.amt},{t:'Assigned User',w:'12%',v:x=>x.user},{t:'Previous User Note',w:'14%',v:x=>x.prev},{t:'Specs',w:'22%',v:x=>x.specs}]}),{pad:6});
+  return s}}];
+}
+
+/* ================= IT HELP DESK ================= */
+function genTickets(){const R=rng(1515);const ppl=people(R,40);const cats=[['Access_Issues',5],['Access_Review',2],['Alert',70],['Capacity_Management',1],['Change_Management',14],['DevOps',7],['Hardware',18],['M365',22],['Network',6],['Offboarding',12],['Onboarding',15],['Software_Request',26]];
+  const asg=[['IT Engineer',40],['Trainee IT Engineer',22],['IT Manager',8],['Associate DevOps Engineer',4],['Intern - Data Analyst',2],['Northwind Super Admin',2],['Unassigned',2]];
+  const orgs=['Northwind Group','Northwind Health','Northwind Innovation','Northwind Talent','Northwind Tech'];
+  const subj={Alert:['Activity: Monitor - User Account Removed','Activity: Monitor - Memory Added','Activity: Monitor - Memory Removed','Activity: Monitor - Disk Space Low'],Onboarding:['New Joiner Notification - ','Re: New Joiner Notification'],Offboarding:['Resignation - Device Return','Account deactivation request'],M365:['Re: Teams & Outlook sign in issue','Request to Create Email Account for External User','Shared mailbox access'],Software_Request:['Request for design tool Dev Mode access','Licence request - BI Pro','Install IDE plugin'],Hardware:['Laptop battery issue','Request for monitor','Headset not working'],Change_Management:['Tenant migration proposal','Update device policy'],DevOps:['CI pipeline failing','Staging deploy access'],Network:['VPN connection drops'],Access_Issues:['Cannot access shared drive'],Access_Review:['Quarterly access review'],Capacity_Management:['Storage capacity review']};
+  const W=a=>{const t=a.reduce((x,y)=>x+y[1],0);let r=R()*t;for(const [k,w] of a){r-=w;if(r<=0)return k}return a[0][0]};const out=[];let id=1000;
+  for(let d='2026-03-23';d<=TODAY;d=addDays(d,1)){const n=irand(R,0,3);for(let i=0;i<n;i++){const c=W(cats);const age=dayDiff(d,TODAY);const st=c==='Alert'?'Log':age>45?pick(R,['Closed','Closed','Closed','Resolved']):pick(R,['Open','Open','Closed','Resolved','New']);const a=st==='Log'?'Unassigned':W(asg);
+    const rd=st==='Closed'||st==='Resolved'?addDays(d,irand(R,0,Math.min(12,age))):'';
+    out.push({id:++id,d,summary:pick(R,subj[c]||[c])+(c==='Onboarding'?pick(R,ppl).name.split(' ')[0]:''),req:c==='Alert'?'':pick(R,ppl).name,status:st,asg:a,cat:c,org:pick(R,orgs),rd,open:st==='Open'||st==='New'})}}
+  return out}
+function helpdeskPages(){const data=genTickets();
+ return [{grp:'IT Operations',id:'helpdesk',name:'IT Help Desk',W:2000,H:1211,bg:'#E6E6E6',data:()=>data,defaults:{d:['2026-03-23',TODAY]},
+  slicers:[{k:'d',t:'date',x:773,y:30,w:388,h:86,st:'hd'},{k:'cat',t:'drop',label:'Category',x:1195,y:30,w:208,h:86,st:'hd'},{k:'asg',t:'drop',label:'Assigned to',x:1435,y:30,w:193,h:86,st:'hd'},{k:'org',t:'drop',label:'Organization',x:1650,y:30,w:193,h:86,st:'hd'},{k:'_c',t:'clear',label:'↻ Reset filters',x:1858,y:58,w:115,h:40,st:'hd'}],render(){
+  const r=F({});let s=`<div class="banner" style="left:-6px;top:15px;width:1996px;height:115px;border-radius:0 18px 18px 0"></div><div class="ptitle" style="left:125px;top:50px;font-size:44px"><span>IT Help Desk</span> Dashboard</div>`+slicers();
+  const yd=addDays(TODAY,-1);const M=(day)=>{const c=r.filter(x=>x.d<=day);const op=c.filter(x=>x.open&&!(x.rd&&x.rd<=day));const ag=x=>dayDiff(x.d,day);return{nt:c.filter(x=>x.d===day).length,rt:c.filter(x=>x.rd===day).length,un:op.filter(x=>x.asg==='Unassigned').length,to:op.length,o30:op.filter(x=>ag(x)>30).length,o2:op.filter(x=>ag(x)>14&&ag(x)<=30).length,o1:op.filter(x=>ag(x)>7&&ag(x)<=14).length}};
+  const a=M(TODAY),b=M(yd);const dl=(k,goodDown)=>{const d=a[k]-b[k];const up=d>=0;return `<span style="color:${(up&&!goodDown)||(!up&&goodDown)?'#2E9C4E':'#D33'}">${up?'▲':'▼'} ${Math.abs(d)} vs yesterday</span>`};
+  const T=[['NEW TICKETS TODAY',a.nt,'#1F6272','#1F6272',dl('nt')],['RESOLVED TODAY',a.rt,'#1F6272','#1F6272',dl('rt')],['UNASSIGNED TICKETS',a.un,'#1F6272','#1F6272',dl('un',true)],['TOTAL OPEN',a.to,'#E67E22','#E67E22',dl('to',true)],['OVERDUE – 30 DAYS',a.o30,'#E5403A','#E5403A',dl('o30',true)],['OVERDUE – 2 WEEKS',a.o2,'#E5403A','#E5403A',dl('o2',true)],['OVERDUE – 1 WEEK',a.o1,'#C9852A','#E67E22',dl('o1',true)],['CLOSED TICKETS',r.filter(x=>x.status==='Closed').length,'#4F6B82','#4F6B82',''],['LOG TICKETS',r.filter(x=>x.status==='Log').length,'#4F6B82','#4F6B82',''],['RESOLVED TICKETS',r.filter(x=>x.status==='Resolved'||x.status==='Closed').length,'#5E9A2B','#5E9A2B','']];
+  s+=T.map(([l,v,bc,vc,sub],i)=>`<div class="hdk" style="left:${11+i*198}px;top:183px;width:185px;height:114px;border-left:4px solid ${bc}"><div class="hl">${l}</div><div class="hv" style="color:${vc}">${v}</div><div class="hs">${sub}</div></div>`).join('');
+  const pane=(x,y,w,h)=>`<div class="hdp" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
+  const ttl=(x,y,t,sub)=>`<div class="abs" style="left:${x}px;top:${y}px"><div style="font-size:26px;font-weight:700;color:#1D3557">${t}</div><div style="font-size:22px;font-style:italic;font-weight:600;color:#555">${sub}</div></div>`;
+  s+=pane(22,345,580,830)+pane(640,345,560,395)+pane(640,773,568,402)+pane(1245,345,725,830);
+  s+=ttl(56,380,'Tickets by Assigned User','last 7 days')+ttl(670,380,'Tickets by Category/Type','last 365 days')+ttl(663,813,'Tickets by Department','last 30 Days')+ttl(1283,380,'Ticket Overview','Summary');
+  const W7=addDays(TODAY,-7),W30=addDays(TODAY,-30),W365=addDays(TODAY,-365);
+  const ua=[...by(F({vid:'hua',where:x=>x.asg!=='Unassigned'}),'asg')].map(([g,rs])=>({g,o:rs.filter(x=>x.d>=W7&&x.open).length,rz:rs.filter(x=>x.rd&&x.rd>=W7).length}));
+  s+=card(55,470,512,300,'',VTable({vid:'hua',rows:ua,fs:16,hfs:14,rowPad:5,defSort:{i:0,d:1},cf:x=>[['asg',x.g]],cols:[{t:'Assignee',w:'40%',v:x=>x.g},{t:'Open Last 7 Days',w:'30%',a:'r',v:x=>x.o,s:x=>x.o},{t:'Resolved Last 7 Days',w:'30%',a:'r',v:x=>x.rz,s:x=>x.rz}],total:['Total',sum(ua,x=>x.o),sum(ua,x=>x.rz)]}),{pad:8});
+  s+=zcard(53,805,532,340,'Resolved per Assignee',(w,h)=>VBar({vid:'hra',w,h,rows:F({vid:'hra',where:x=>x.asg!=='Unassigned'}),by:'asg',catW:92,catSize:9,catTrunc:17,legend:false,sortDesc:true,tickFmt:v=>v,labelFmt:v=>v,inLabels:true,labSize:9,fill:0.75,series:[{color:'#4A6C8C',calc:rs=>rs.filter(x=>x.status==='Resolved'||x.status==='Closed').length}]}),{z:1.6,tfs:19});
+  const ct=[...by(F({vid:'hct',where:x=>x.d>=W365}),'cat')].map(([c,rs])=>({c,n:rs.length}));
+  s+=card(658,452,530,265,'',VTable({vid:'hct',rows:ct,fs:17,hfs:14,rowPad:4,defSort:{i:0,d:1},cf:x=>[['cat',x.c]],cols:[{t:'Category/Type',w:'60%',v:x=>x.c},{t:'Total Tickets',w:'40%',a:'r',ha:'left',v:x=>x.n,s:x=>x.n}],total:['Total',sum(ct,x=>x.n)]}),{pad:6});
+  const dp=[...by(F({vid:'hdp',where:x=>x.d>=W30}),'org')].map(([o,rs])=>({o,op:rs.filter(x=>x.open).length,rz:rs.filter(x=>x.rd).length}));
+  s+=card(657,895,530,250,'',VTable({vid:'hdp',rows:dp,fs:17,hfs:14,rowPad:5,defSort:{i:0,d:1},cf:x=>[['org',x.o]],cols:[{t:'Organization',w:'38%',v:x=>x.o},{t:'Open Last 30 Days',w:'31%',a:'r',v:x=>x.op,s:x=>x.op},{t:'Resolved Last 30 Days',w:'31%',a:'r',v:x=>x.rz,s:x=>x.rz}],total:['Total',sum(dp,x=>x.op),sum(dp,x=>x.rz)]}),{pad:6});
+  s+=card(1268,452,670,690,'',VTable({vid:'hto',rows:F({vid:'hto'}),fs:16,hfs:14,width:'860px',rowPad:3,defSort:{i:0,d:1},cf:x=>[['status',x.status]],cols:[{t:'Date Created',w:'12%',v:x=>usd(x.d),s:x=>x.d},{t:'Summary',w:'37%',v:x=>trunc(x.summary,40)},{t:'Requester',w:'18%',v:x=>x.req},{t:'Status',w:'9%',v:x=>x.status},{t:'Assignee',w:'24%',v:x=>x.asg}]}),{pad:6});
+  return s}}];
+}
+
+/* ================= CODEV recruitment ================= */
+function genCodev(){const R=rng(1616);const ppl=people(R,79);return ppl.map((p,i)=>{const st=i<30?(i<17?(i<5?(i<3?4:3):2):1):0;return{name:p.name,loc:pick(R,['Colombo','Kandy','Galle','Remote - India']),pos:pick(R,['Software Engineer','Senior Software Engineer','QA Engineer','DevOps Engineer','Tech Lead']),stage:st,status:st>=4?'In Final Round':R()<0.5?'Rejected':pick(R,['Active','On Hold','Withdrawn']),shared:addDays('2026-08-01',irand(R,0,95))}})}
+function codevPages(){const data=genCodev();const ST_N=['CVs Shared','AI Interview','Codev Interview','Devin Tasks','Final Interview','Offer'];
+ return [{grp:'Talent Operations',id:'codev',name:'CodeV Recruitment Tracker',W:1167,H:890,bg:'#F2F1EF',data:()=>data,defaults:{},
+  slicers:[{k:'loc',t:'drop',label:'Location',x:686,y:16,w:126,h:50,st:'cv'},{k:'pos',t:'drop',label:'Job Position',x:836,y:16,w:128,h:50,st:'cv'},{k:'status',t:'drop',label:'Status',x:999,y:16,w:128,h:50,st:'cv'}],render(){
+  const r=F({});let s=`<div class="banner" style="left:0;top:14px;width:1162px;height:58px;border-radius:6px;background:#2B6274"></div><svg class="abs" style="left:22px;top:22px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">${MARK(20,20,19)}</svg><div class="ptitle" style="left:112px;top:30px;font-size:22px"><span>CodeV</span> Recruitment Tracker</div>`+slicers();
+  s+=`<div class="abs" style="left:1030px;top:79px;font-size:7px;color:#333">Updated: 09 Nov 2026 07:31</div>`;
+  const C=k=>r.filter(x=>x.stage>=k).length;
+  const box=[['Total Candidates Shared',C(0),'#74B9FF','#0A4C8B','#1F6FD1'],['AI Interview Count',C(1),'#7FE6A5','#1E9E58','#2EB872'],['Codev Interview Count',C(2),'#F5C4AA','#C0702A','#E07B3A'],['Devin Tasks Count',C(3),'#EEDFDF','#E04848','#E04848'],['Final Interview Count',C(4),'#F0E09A','#7A6410','#C9A82B'],['Offer Count',C(5),'#ABE3D6','#16725D','#16725D']];
+  const xs=[72,248,426,604,780,958];
+  s+=box.map(([l,v,bg,fg,bd],i)=>`<div class="cvb" style="left:${xs[i]}px;top:97px;width:166px;height:98px;background:${bg};border-color:${bd}"><div style="font-size:27px;color:${fg}">${v}</div><div style="font-size:12px;color:${fg}">${l}</div></div>`+(i<5?`<svg class="abs" style="left:${xs[i]+148}px;top:136px" width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M1 8 H20 V1 L35 14 L20 27 V20 H1 Z" fill="${['#2F8DF2','#7FE6A5','#F5C4AA','#F4E4E4','#F0E09A'][i]}" stroke="${['#1F6FD1','#2EB872','#E07B3A','#E04848','#C9A82B'][i]}"/></svg>`:'')).join('');
+  s+=card(12,240,700,620,'Candidate Pipeline',VTable({vid:'cvt',rows:F({vid:'cvt'}),fs:11,defSort:{i:3,d:-1},cf:x=>[['pos',x.pos]],cols:[{t:'Candidate',w:'24%',v:x=>x.name},{t:'Location',w:'16%',v:x=>x.loc},{t:'Job Position',w:'24%',v:x=>x.pos},{t:'Stage Reached',w:'20%',v:x=>ST_N[x.stage],s:x=>x.stage},{t:'Status',w:'16%',v:x=>x.status,fg:x=>x.status==='Rejected'?'#C0392B':x.status==='In Final Round'?'#1E7E5A':'#333'}]}),{tfs:13});
+  s+=card(744,321,371,352,'Pipeline Conversion',(w,h)=>{const v=[0,1,2,3,4].map(C);return hbar({w,h,cats:ST_N.slice(0,5),catW:84,catLeft:2,catSize:8,funnel:true,axis:false,legend:false,right:0,labelFmt:x=>x,labSize:9,barMax:38,series:[{colors:['#5CCDA6','#5CCDA6','#5CCDA6','#F0A030','#B8A8E8'],values:v}],attr:i=>markAttr('cvf',[['stage',i]])})},{tfs:12,tc:true,st:'background:#FAFAFA'});
+  return s}}];
+}
+
+/* ================= assemble ================= */
+const REPORTS=[
+ {g:'Health',t:'Health Finance',src:'QuickBooks Online API',d:'P&L, cost of sales, WIP and investment by product for a pre-revenue division, with payroll share and cost per head.',pre:'health-',first:'health-exec'},
+ {g:'Talent',t:'Talent Finance',src:'QuickBooks Online API',d:'Revenue by client and invoice, cost of sales against budget, billable hours and an expandable expense matrix with a live USD rate input.',pre:'talent-',first:'talent-exec'},
+ {g:'Tech',t:'Tech Finance',src:'QuickBooks Online API',d:'Revenue by entity, spend split across cost of sales, subscriptions and capitalised WIP, product profitability and vendor run-rate.',pre:'tech-',first:'tech-exec'},
+ {g:'Common',t:'Common Costs',src:'QuickBooks Online API',d:'Shared group costs against budget by month with variance, cost by category, payroll by function and transaction drill-through.',pre:'common-',first:'common-exec'},
+ {g:'Procurement',t:'Procurement Tracker',src:'SharePoint Excel tracker',d:'Purchase pipeline by stage and supplier, payment status, data-quality checks and a delivery timeline flagging overdue items.',pre:'proc-',first:'proc-overview'},
+ {g:'People (HR)',t:'HR Dashboard',src:'SharePoint HR master data',d:'Workforce, demographics, onboarding RAG tracking, recruitment, attrition with joiner/leaver trend, and leave balances.',pre:'hr-',first:'hr-workforce'},
+ {g:'People (HR)',t:'Welcome Pack Tracker',src:'Excel tracker',d:'Pack and T-shirt issuance by batch, vertical and size, with a searchable employee lookup.',pre:'welcome',first:'welcome',n:1},
+ {g:'Talent Operations',t:'Call Center Analytics',src:'Quo softphone API',d:'Outbound call activity, outcomes, follow-up coverage and meeting interest by industry, role and US state.',pre:'quo',first:'quo'},
+ {g:'Talent Operations',t:'CodeV Recruitment Tracker',src:'Recruitment tracker',d:'Candidate pipeline from CV shared through AI and technical interviews to offer, with stage conversion.',pre:'codev',first:'codev'},
+ {g:'IT Operations',t:'IT Help Desk',src:'NinjaOne API',d:'Daily ticket KPIs with day-on-day change, overdue ageing, workload by assignee and tickets by category and organisation.',pre:'helpdesk',first:'helpdesk'},
+ {g:'IT Operations',t:'Device Management',src:'NinjaOne RMM',d:'Asset register with OS split, availability, device counts by department and organisation, and searchable asset lookup.',pre:'devices',first:'devices'},
+ {g:'IT Software Cost',t:'IT Software Cost',src:'SharePoint Excel (card statements)',d:'Software spend per company with vendor ranking, monthly comparison, daily trend and invoice coverage. One page per company.',pre:'sw-',first:'sw-all'}];
+const PAGES=[{grp:'Overview',id:'intro',name:'About this portfolio',intro:true},...healthPages(),...talentPages(),...techPages(),...commonPages(),...procPages(),...hrPages(),...welcomePages(),...quoPages(),...codevPages(),...helpdeskPages(),...devicePages(),...swPages()];
+const GROUP_ORDER=['Overview','Health','Talent','Tech','Common','Procurement','People (HR)','Talent Operations','IT Operations','IT Software Cost'];
+
+/* ================= intro ================= */
+function introHtml(){
+  const pages=PAGES.filter(p=>!p.intro).length;
+  const count=r=>PAGES.filter(p=>p.id.startsWith(r.pre)).length;
+  return `<section class="hero"><div><h1>Sandasmi Wijesuriya</h1><div class="role">Data Analyst · Power BI</div>
+  <p>Twelve Power BI reports I designed and built for a multi-entity business group covering finance, procurement, HR, sales operations and IT. Every page here keeps the original layout and works the way it does in Power BI: slicers filter, visuals cross-filter when clicked, tables sort and matrices expand.</p></div>
+  <div class="nums"><div><b>${REPORTS.length}</b><span>reports</span></div><div><b>${pages}</b><span>report pages</span></div><div><b>3</b><span>legal entities, 2 currencies</span></div><div><b>6</b><span>live data sources</span></div></div></section>
+  <section class="sec"><h2>Reports</h2><div class="reps">${REPORTS.map(r=>`<a class="rep" href="#${r.first}"><span class="src">${r.src}</span><h4>${r.t}</h4><p>${r.d}</p><span class="pg">${count(r)} page${count(r)>1?'s':''} · Open ›</span></a>`).join('')}</div></section>
+  <section class="sec"><h2>How they're built</h2><ul class="tech">
+   <li><b>QuickBooks Online API.</b> Finance reports connect to QuickBooks through API keys and refresh on schedule, consolidating three companies in USD and LKR.</li>
+   <li><b>Cross-company model.</b> Composite keys (company code + record ID) keep IDs from colliding, and class names are normalised so divisions line up across ledgers.</li>
+   <li><b>REST APIs in Power Query.</b> OAuth 2.0 client-credential token flows and paginated calls with List.Generate for the help desk and device data.</li>
+   <li><b>Refresh-safe queries.</b> Buffered merges and explicit privacy handling so reports that work in Desktop also refresh in the Power BI Service.</li>
+   <li><b>KPI design.</b> Headline cards stay pinned to the latest closed month while charts and tables follow the period slicer, as Finance requested.</li>
+   <li><b>DAX and UX.</b> Dedicated measure tables, a what-if parameter for the live USD rate, RAG and status conditional formatting, drill-down matrices and HTML-rendered KPI cards.</li>
+  </ul></section>
+  <p class="note">All company names, people, clients, suppliers, vendors and figures on these pages are fictional sample data generated for this portfolio. The report designs, layouts and logic are my own work.</p>`;
+}
+
+/* ================= runtime ================= */
+const canvas=document.getElementById('canvas'),stage=document.getElementById('stage'),introEl=document.getElementById('intro'),nav=document.getElementById('nav'),sel=document.getElementById('navsel');
+const groups=GROUP_ORDER.filter(g=>PAGES.some(p=>p.grp===g));
+nav.innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3>${PAGES.filter(p=>p.grp===g).map(p=>`<a href="#${p.id}" data-id="${p.id}">${esc(p.name)}</a>`).join('')}</div>`).join('');
+sel.innerHTML=groups.map(g=>`<optgroup label="${g}">${PAGES.filter(p=>p.grp===g).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</optgroup>`).join('');
+sel.addEventListener('change',()=>{location.hash=sel.value});
+const BASE={};
+function fit(){if(!CUR||CUR.page.intro)return;const s=stage.clientWidth/CUR.page.W;canvas.style.transform=`scale(${s})`;stage.style.height=(CUR.page.H*s)+'px'}
+function draw(){
+  const p=CUR.page;const ae=document.activeElement;const fid=ae&&canvas.contains(ae)?ae.id:null;let ss=null,se=null;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(e){}
+  const scrolls=[...canvas.querySelectorAll('.tw')].map(t=>[t.scrollTop,t.scrollLeft]);
+  CUR.rows=p.prep?p.prep(CUR.base):CUR.base;
+  try{canvas.innerHTML=p.render()}catch(err){canvas.innerHTML=`<div style="padding:40px;font-size:20px;color:#933">This page could not draw: ${esc(err.message)}</div>`;console.error(err)}
+  const tws=[...canvas.querySelectorAll('.tw')];if(tws.length===scrolls.length)tws.forEach((t,i)=>{t.scrollTop=scrolls[i][0];t.scrollLeft=scrolls[i][1]});
+  if(fid){const el=document.getElementById(fid);if(el){el.focus();try{if(ss!=null)el.setSelectionRange(ss,se)}catch(e){}}}
+}
+function show(){
+  const id=location.hash.slice(1);let i=PAGES.findIndex(p=>p.id===id);if(i<0)i=0;const p=PAGES[i];
+  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===p.id));sel.value=p.id;
+  document.getElementById('crumb').innerHTML=p.intro?'<b>Overview</b>':`${esc(p.grp)} › <b>${esc(p.name)}</b>`;
+  document.getElementById('prev').onclick=()=>{location.hash=PAGES[(i-1+PAGES.length)%PAGES.length].id};
+  document.getElementById('next').onclick=()=>{location.hash=PAGES[(i+1)%PAGES.length].id};
+  document.getElementById('rst').hidden=!!p.intro;document.getElementById('hint').hidden=!!p.intro;
+  if(p.intro){CUR={page:p};stage.hidden=true;introEl.hidden=false;introEl.innerHTML=introHtml();window.scrollTo(0,0);return}
+  stage.hidden=false;introEl.hidden=true;
+  if(!BASE[p.id])BASE[p.id]=p.data();
+  if(!S[p.id])S[p.id]={sl:JSON.parse(JSON.stringify(p.defaults||{})),cx:null,sort:{}};
+  CUR={page:p,base:BASE[p.id]};
+  canvas.style.width=p.W+'px';canvas.style.height=p.H+'px';canvas.style.background=p.bg||'#F2F2F2';stage.style.background=p.bg||'#F2F2F2';
+  fit();draw();
+}
+function resetPage(){const p=CUR.page;S[p.id]={sl:JSON.parse(JSON.stringify(p.defaults||{})),cx:null,sort:{}};draw()}
+document.getElementById('rst').addEventListener('click',()=>{if(CUR&&!CUR.page.intro)resetPage()});
+canvas.addEventListener('click',e=>{
+  const st=ST();
+  const act=e.target.closest('[data-act]');if(act){const keepSort=st.sort;resetPage();ST().sort=keepSort;return}
+  const th=e.target.closest('[data-sort]');if(th){const [vid,i]=th.dataset.sort.split('|');const cur=st.sort[vid];st.sort[vid]={i:+i,d:cur&&cur.i===+i?-cur.d:1};draw();return}
+  const ex=e.target.closest('[data-exp]');if(ex){const k=ex.dataset.exp;const a=st.exp||[];st.exp=a.includes(k)?a.filter(x=>x!==k):[...a,k];draw();return}
+  const m=e.target.closest('[data-c]');if(m){const conds=JSON.parse(decodeURIComponent(m.dataset.c));const key=JSON.stringify(conds);
+    st.cx=st.cx&&st.cx.vid===m.dataset.vid&&st.cx.key===key?null:{vid:m.dataset.vid,conds,key};draw();return}
+  if(st.cx&&e.target.tagName==='svg'){st.cx=null;draw()}
+});
+canvas.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.sl)return;const st=ST();const k=t.dataset.sl;
+  if(t.type==='date'){const v=st.sl[k]?st.sl[k].slice():['2026-01-01','2026-12-31'];v[+t.dataset.i]=t.value||(+t.dataset.i?'2099-12-31':'2000-01-01');st.sl[k]=v}
+  else if(t.type==='number'){const n=+t.value;if(n>0)st.sl[k]=n;else{t.value=st.sl[k];return}}
+  else if(t.type!=='search')st.sl[k]=t.value;
+  st.cx=null;draw()});
+canvas.addEventListener('input',e=>{const t=e.target;if(t.type!=='search'||!t.dataset.sl)return;ST().sl[t.dataset.sl]=t.value;draw()});
+canvas.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-c],[data-sort],[data-exp]')){e.preventDefault();e.target.click()}});
+window.addEventListener('hashchange',show);
+new ResizeObserver(fit).observe(stage);
+show();
+
+
+</script>
+
+</body></html>
